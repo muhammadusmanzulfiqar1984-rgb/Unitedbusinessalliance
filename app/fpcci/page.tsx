@@ -23,20 +23,20 @@ export default function FpcciPage() {
         <div className="relative aspect-[4/5] bg-[#0f3226] md:aspect-auto md:min-h-[420px]">
           <Image
             src="/images/leadership/Raza Ahmed.jpg"
-            alt="Asim Raza Ahmed, Chairman, United Business Alliance"
+            alt="Asim Raza Ahmed, President, United Business Alliance"
             fill
             sizes="(max-width: 768px) 100vw, 40vw"
             className="object-cover object-top"
           />
         </div>
         <div className="flex flex-col justify-center p-8 md:p-12">
-          <div className="eyebrow">From the Chairman</div>
+          <div className="eyebrow">From the President</div>
           <blockquote className="mt-5 font-serif text-2xl leading-snug text-white md:text-3xl">
             <span className="text-[#b99a55]">“</span>Pakistan’s business community is strongest when it speaks with one voice. UBA stands for fair representation, dialogue and an agenda that puts the national economy first.<span className="text-[#b99a55]">”</span>
           </blockquote>
           <div className="mt-8 border-t border-white/15 pt-5">
             <div className="font-serif text-lg text-white">Asim Raza Ahmed</div>
-            <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#b99a55]">Chairman · United Business Alliance</div>
+            <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#b99a55]">President · United Business Alliance</div>
           </div>
         </div>
       </section>
