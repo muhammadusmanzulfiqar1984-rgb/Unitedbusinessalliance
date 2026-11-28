@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SectionIntro } from "@/components/section-intro";
 import { allianceMedia } from "@/lib/media";
+import Link from "next/link";
+import { SubNav, organisationNav } from "@/components/org";
+import { provinceId } from "@/lib/org";
+import { provinces as regions } from "@/lib/org";
 
 export const metadata: Metadata = { title: "Chapters" };
 
-const regions = ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan", "Islamabad Capital Territory", "Gilgit-Baltistan", "Azad Jammu & Kashmir"];
 const members = [
   ["Regional Chambers", "Every city and province in the same conversation."],
   ["Women’s Chambers", "Equal weight in the national mandate."],
@@ -17,6 +20,7 @@ export default function ChaptersPage() {
   return (
     <div className="container py-20">
       <SectionIntro eyebrow="National presence" title="A national framework for regional business engagement." text="UBA’s chapter framework brings businesses into the Alliance across all of Pakistan’s regions." />
+      <SubNav links={organisationNav} current="/chapters" />
 
       <section className="mt-14 grid items-center gap-10 lg:grid-cols-[2fr_3fr]">
         <div className="relative aspect-[4/5] overflow-hidden border border-[#e5dfd2]">
@@ -40,11 +44,11 @@ export default function ChaptersPage() {
       <h2 className="mt-20 font-serif text-3xl text-[#123b2d]">Regional chapters</h2>
       <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {regions.map((region, i) => (
-          <div key={region} className="border border-[#e5dfd2] bg-white p-7">
+          <Link key={region} href={`/chapters/provinces#${provinceId(region)}`} className="border border-[#e5dfd2] bg-white p-7 hover:border-[#b99a55]">
             <div className="eyebrow">REGION 0{i + 1}</div>
             <h3 className="mt-4 font-serif text-2xl text-[#123b2d]">{region}</h3>
-            <p className="mt-3 text-xs leading-6 text-[#66736c]">Regional chapter</p>
-          </div>
+            <p className="mt-3 text-xs leading-6 text-[#66736c]">Provincial chapter · leadership →</p>
+          </Link>
         ))}
         <div className="relative min-h-[220px] overflow-hidden border border-[#e5dfd2] sm:col-span-2 lg:col-span-2">
           <Image src={industryFirst.src} alt={industryFirst.alt} fill sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover object-[50%_30%]" />

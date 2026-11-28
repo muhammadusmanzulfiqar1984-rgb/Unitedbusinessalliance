@@ -1,0 +1,3 @@
+// UBA manifesto: vision and mission, shared by /manifesto and /about.
+export const vision = "To build a united, powerful, independent and nationally representative business alliance that advances the interests of Pakistan's business community and contributes towards economic prosperity, institutional strength and national development.";
+export const mission = "To unite the business community across Pakistan; protect and promote legitimate commercial interests; strengthen trade, industry and entrepreneurship; engage constructively with government and institutions; and create a national platform through which the voice of business is heard with dignity, authority and purpose.";
