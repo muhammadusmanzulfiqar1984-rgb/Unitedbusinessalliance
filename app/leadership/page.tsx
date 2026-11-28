@@ -7,12 +7,11 @@ import { leaderMedia } from "@/lib/media";
 export const metadata: Metadata = { title: "Leadership" };
 
 const leaders = [
-  { role: "Chairman", name: "Mian Muhammad Usman", image: "/images/leadership/Mian-Muhammad-usman.jpg", note: "Founding office-bearer" },
-  { role: "President", name: "Asim Raza Ahmed", image: "/images/leadership/Raza Ahmed.jpg", note: "Founding office-bearer" },
-  { role: "Vice Chairman", name: "Chaudhary Abdul Rauf", image: "/images/leadership/Chaudhary Abdul Rauf.jpg", note: "Founding office-bearer" },
+  { role: "Chairman", name: "Mian Muhammad Usman", image: "/images/leadership/Mian-Muhammad-Usman-2026.jpg", note: "Founding office-bearer" },
+  { role: "President", name: "Asim Raza Ahmed", image: "/images/leadership/Asim-Raza-Ahmed-2026.jpg", note: "Founding office-bearer" },
+  { role: "Vice Chairman", name: "Chaudhary Abdul Rauf", image: "/images/leadership/Chaudhary-Abdul-Rauf-2026.jpg", note: "Founding office-bearer" },
   { role: "Vice Chairman, Government Affairs", name: "Ayesha Farooqui", image: "/images/leadership/Ayesha-Farooqui.jpg", note: "Founding office-bearer" },
   { role: "Chairman Punjab", name: "Chaudhary Muhammad Asad", image: "/images/leadership/Chaudhary Asad.jpg", note: "Provincial office-bearer" },
-  { role: "Secretary General", name: "Ahmed Jawad", image: "/images/leadership/Ahmed-jawad.jpg", note: "Founding office-bearer" },
   { role: "Senior Vice Chairman", name: "Khwaja Habib Ur Rehman", note: "Founding office-bearer" },
 ];
 
