@@ -46,3 +46,19 @@ Do not publish unverified claims of government recognition, statutory status, FP
 - PBF remains an independent organisation and keeps its current website and infrastructure.
 - UBA uses its own domain, repository, hosting, database, credentials, analytics and administration.
 - Do not import PBF member records, logos, partner claims, content or private data into UBA without documented authority and permission.
+
+## Database and admin panel
+
+Leadership, positions, chapters, wings, committees and members live in Postgres (Neon, `uba-db`, Frankfurt). Photos uploaded in the admin panel go to Vercel Blob (`uba-media`). Connection details come from Vercel environment variables; run `vercel env pull .env.local` to work locally.
+
+- `db/schema.ts` — tables: org_units (parent-child hierarchy), positions, office_bearers, appointments (full history; current = `ended_at` is null), members, membership_categories, users, sessions, media, audit_logs.
+- `npm run db:generate` then `npm run db:migrate` — create and apply schema migrations (`db/migrations`).
+- `npm run db:seed` — load the organisational structure from `db/seed-data.ts` (safe to re-run; never overwrites).
+- `lib/org.ts` — the public read model used by every structure page. Unpublished or archived records never appear publicly; an unfilled position shows POSITION VACANT.
+
+### Admin panel (`/admin`)
+
+- Sign-in with email and password (scrypt-hashed), 8-hour sessions (hashed tokens), lockout after 5 failed attempts for 15 minutes.
+- Roles (deny by default): Super Administrator, Chairman’s Office, National, Secretariat, Provincial, District, Wing, Committee and Membership Administrators, Editor, Viewer. Provincial/District/Wing/Committee administrators only see and change their own unit and what sits under it. See `lib/auth/rbac.ts`.
+- Every change is written to the append-only audit log. Leadership changes refresh the public pages immediately.
+- First Super Administrator: `npm run admin:invite -- --email <email> --name "<name>" --base https://<site>` writes a one-time setup link (valid 7 days) to `.admin-invite.txt`. Further users are invited from **Users & access** inside the panel.

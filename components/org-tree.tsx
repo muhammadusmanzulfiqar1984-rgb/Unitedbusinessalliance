@@ -22,7 +22,7 @@ function Node({ node, depth }: { node: TreeNode; depth: number }) {
         </span>
         {head}
       </summary>
-      <div className="ml-2 border-l border-[#d8c89e] pl-5">{node.children.map((c) => <Node key={c.label} node={c} depth={depth + 1} />)}</div>
+      <div className="ml-2 border-l border-[#d8c89e] pl-5">{node.children.map((c, i) => <Node key={`${i}-${c.label}`} node={c} depth={depth + 1} />)}</div>
     </details>
   );
 }

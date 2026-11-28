@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { personById, type Position } from "@/lib/org";
+import type { Org, Person, Position } from "@/lib/org";
 
 /** Executive profile card. Empty positions show POSITION VACANT. */
-export function PositionCard({ position, size = "md" }: { position: Position; size?: "lg" | "md" }) {
-  const person = personById(position.holderId);
+export function PositionCard({ position, person, size = "md" }: { position: Position; person?: Person; size?: "lg" | "md" }) {
   const body = (
     <>
       <div className={`relative overflow-hidden bg-[#f0eee6] ${size === "lg" ? "aspect-[4/5]" : "aspect-[4/5]"}`}>
@@ -34,11 +33,11 @@ export function PositionCard({ position, size = "md" }: { position: Position; si
 }
 
 /** Compact list of positions for large units (departments, wings, offices). */
-export function PositionList({ positions }: { positions: Position[] }) {
+export function PositionList({ positions, org }: { positions: Position[]; org: Org }) {
   return (
     <ul className="divide-y divide-[#ece6d8]">
       {positions.map((p) => {
-        const person = personById(p.holderId);
+        const person = org.personById(p.holderId);
         return (
           <li key={p.id} className="flex items-baseline justify-between gap-4 py-2.5 text-sm">
             <span className="text-[#33463c]">{p.title}</span>
