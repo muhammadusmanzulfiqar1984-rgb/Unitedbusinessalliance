@@ -5,16 +5,14 @@ import { SectionIntro } from "@/components/section-intro";
 export const metadata: Metadata = { title: "Leadership" };
 
 const leaders = [
-  { role: "Chairman", name: "Mian Muhammad Usman", image: "/images/leadership/Mian-Muhammad-usman.jpg", note: "Proposed founding office-bearer" },
-  { role: "President", name: "Asim Raza Ahmed", image: "/images/leadership/Raza Ahmed.jpg", note: "Proposed founding office-bearer" },
-  { role: "Vice Chairman", name: "Chaudhary Abdul Rauf", image: "/images/leadership/Chaudhary Abdul Rauf.jpg", note: "Proposed founding office-bearer" },
-  { role: "Vice Chairman, Government Affairs", name: "Ayesha Farooqui", note: "Proposed founding office-bearer" },
-  { role: "Chairman Punjab", name: "Chaudhary Muhammad Asad", image: "/images/leadership/Chaudhary Asad.jpg", note: "Proposed provincial office-bearer" },
-  { role: "Secretary General", name: "Ahmed Jawad", image: "/images/leadership/Ahmed-jawad.jpg", note: "Proposed founding office-bearer" },
-  { role: "Senior Vice Chairman", name: "Khwaja Habib Ur Rehman", note: "Proposed founding office-bearer" },
+  { role: "Chairman", name: "Mian Muhammad Usman", image: "/images/leadership/Mian-Muhammad-usman.jpg", note: "Founding office-bearer" },
+  { role: "President", name: "Asim Raza Ahmed", image: "/images/leadership/Raza Ahmed.jpg", note: "Founding office-bearer" },
+  { role: "Vice Chairman", name: "Chaudhary Abdul Rauf", image: "/images/leadership/Chaudhary Abdul Rauf.jpg", note: "Founding office-bearer" },
+  { role: "Vice Chairman, Government Affairs", name: "Ayesha Farooqui", note: "Founding office-bearer" },
+  { role: "Chairman Punjab", name: "Chaudhary Muhammad Asad", image: "/images/leadership/Chaudhary Asad.jpg", note: "Provincial office-bearer" },
+  { role: "Secretary General", name: "Ahmed Jawad", image: "/images/leadership/Ahmed-jawad.jpg", note: "Founding office-bearer" },
+  { role: "Senior Vice Chairman", name: "Khwaja Habib Ur Rehman", note: "Founding office-bearer" },
 ];
-
-const pendingRoles = ["Additional Vice Chairmen", "Finance Secretary", "Official Spokesperson"];
 
 export default function LeadershipPage() {
   return (
@@ -22,7 +20,7 @@ export default function LeadershipPage() {
       <SectionIntro
         eyebrow="Governance"
         title="Leadership and accountability."
-        text="The proposed founding and provincial leadership roster is presented below for institutional review. Appointments, terms and delegated authority remain subject to the required formal approvals and recorded resolutions."
+        text="The founding and provincial leadership of United Business Alliance."
       />
 
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -53,16 +51,8 @@ export default function LeadershipPage() {
         ))}
       </div>
 
-      <section className="mt-16 border border-[#e5dfd2] bg-[#f8f6f0] p-8 md:p-10">
-        <div className="eyebrow">Further nominations</div>
-        <h2 className="mt-3 font-serif text-2xl text-[#123b2d]">Additional offices</h2>
-        <ul className="mt-6 grid gap-3 text-sm text-[#52645a] sm:grid-cols-2">
-          {pendingRoles.map((role) => <li key={role} className="border-b border-[#e5dfd2] pb-3">{role} <span className="text-[#9b8b68]">— To be nominated</span></li>)}
-        </ul>
-      </section>
-
       <p className="mt-8 max-w-4xl text-xs leading-6 text-[#7a817b]">
-        Governance notice: This page records a proposed roster only. It does not by itself establish appointment, acceptance of office, legal status or authority. UBA will publish confirmed details after the relevant founding approvals are documented. Pakistan Business Forum (PBF) remains a separate organisation.
+        Pakistan Business Forum (PBF) is a separate organisation.
       </p>
     </div>
   );
