@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { SectionIntro } from "@/components/section-intro";
+import { MediaGrid } from "@/components/media-grid";
+import { fivePriorities, fpcciMedia } from "@/lib/media";
 
 export const metadata: Metadata = { title: "FPCCI Elections" };
 
@@ -50,6 +52,28 @@ export default function FpcciPage() {
           </article>
         ))}
       </div>
+
+      <section className="mt-20 grid gap-10 lg:grid-cols-[2fr_3fr]">
+        <div>
+          <div className="eyebrow">UBA’s position · FPCCI 2026–2028</div>
+          <h2 className="mt-3 font-serif text-4xl leading-tight text-[#123b2d]">What business needs next.</h2>
+          <p className="mt-4 text-sm leading-7 text-[#66736c]">Five priorities the business community needs from the next FPCCI leadership.</p>
+        </div>
+        <ol className="divide-y divide-[#e5dfd2] border-y border-[#e5dfd2]">
+          {fivePriorities.map(([title, text], i) => (
+            <li key={title} className="flex gap-5 py-5">
+              <span className="text-xs tracking-[.2em] text-[#b99a55]">0{i + 1}</span>
+              <div><h3 className="font-serif text-xl text-[#123b2d]">{title}</h3><p className="mt-1 text-sm text-[#66736c]">{text}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mt-20">
+        <div className="eyebrow">The campaign</div>
+        <h2 className="mt-3 mb-8 font-serif text-3xl text-[#123b2d]">One voice, a fair process.</h2>
+        <MediaGrid items={fpcciMedia} columns={4} />
+      </section>
 
       <div className="mt-14 max-w-3xl border-l-2 border-[#b99a55] bg-[#f2efe6] p-8 md:p-10">
         <h2 className="font-serif text-2xl text-[#123b2d]">Accuracy before advocacy.</h2>

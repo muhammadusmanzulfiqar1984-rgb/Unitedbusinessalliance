@@ -1,3 +1,34 @@
-import type {Metadata} from "next";import {SectionIntro} from "@/components/section-intro";import {Camera} from "lucide-react";export const metadata:Metadata={title:"Gallery"};
-const panels=[["01","Founding & Institutional","Founding meetings, formal proceedings and institutional milestones."],["02","Business & Trade","Business forums, trade dialogue and sector engagements."],["03","Leadership & Delegations","Official meetings, delegations and stakeholder engagements."],["04","Conferences & Events","Conferences, roundtables and public programmes."],["05","Regional Engagement","Regional consultations and chapter activities."],["06","Media & Publications","Press briefings, publications and media documentation."]];
-export default function GalleryPage(){return <div className="container py-20"><SectionIntro eyebrow="Gallery" title="A record of engagement and institutional work." text="Photographs from UBA meetings, events and regional engagement."/><div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{panels.map(([n,title,desc],i)=><article key={n} className="group border border-[#e5dfd2] bg-white"><div className={"relative flex aspect-[4/3] items-center justify-center overflow-hidden "+(i%3===0?"bg-[#123b2d]":i%3===1?"bg-[#e9e4d8]":"bg-[#d7d0bd]")}><div className="absolute inset-0 opacity-20" style={{backgroundImage:"linear-gradient(135deg,transparent 48%,#b99a55 49%,transparent 50%),linear-gradient(45deg,transparent 48%,#b99a55 49%,transparent 50%)"}}/><div className="relative text-center"><Camera className={i%3===0?"mx-auto text-[#d9c184]":"mx-auto text-[#8d733d]"} size={27}/><div className={"mt-3 text-[9px] font-semibold tracking-[.2em] "+(i%3===0?"text-white/60":"text-[#6e725f]")}>PHOTOGRAPH TO BE ADDED</div></div><span className="absolute left-5 top-5 text-xs tracking-[.2em] text-[#d9c184]">{n}</span></div><div className="p-6"><h2 className="font-serif text-xl text-[#123b2d]">{title}</h2><p className="mt-3 text-xs leading-6 text-[#718078]">{desc}</p></div></article>)}</div></div>}
+import type { Metadata } from "next";
+import { SectionIntro } from "@/components/section-intro";
+import { MediaGrid } from "@/components/media-grid";
+import { allianceMedia, fpcciMedia, leaderMedia, storyMedia } from "@/lib/media";
+
+export const metadata: Metadata = { title: "Gallery" };
+
+const sections = [
+  { id: "journey", eyebrow: "Our story", title: "The road to the Alliance.", text: "Moments from the Chairman’s years in the business community, from BMP’s first FPCCI campaign to the Senate.", items: storyMedia, columns: 4 as const },
+  { id: "leadership", eyebrow: "Leadership", title: "Messages from the leadership.", text: "The Chairman, President and Vice Chairmen of United Business Alliance in their own words.", items: leaderMedia, columns: 4 as const },
+  { id: "fpcci", eyebrow: "FPCCI elections 2026–2028", title: "One voice, a fair process.", text: "UBA’s campaign for fair, transparent FPCCI elections.", items: fpcciMedia, columns: 4 as const },
+  { id: "alliance", eyebrow: "The Alliance", title: "What we stand for.", text: "Industry, chambers and associations, and leadership that delivers.", items: allianceMedia, columns: 4 as const },
+];
+
+export default function GalleryPage() {
+  return (
+    <div className="container py-20">
+      <SectionIntro eyebrow="Gallery" title="A record of engagement and institutional work." text="Photographs, leadership messages and campaign material from United Business Alliance. Select any image to view it in full." />
+      <nav className="mt-10 flex flex-wrap gap-3" aria-label="Gallery sections">
+        {sections.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className="border border-[#d8c89e] px-4 py-2 text-[11px] font-semibold uppercase tracking-[.14em] text-[#8d733d] hover:bg-[#f2efe6]">{s.eyebrow}</a>
+        ))}
+      </nav>
+      {sections.map((s) => (
+        <section key={s.id} id={s.id} className="mt-20 scroll-mt-28">
+          <div className="eyebrow">{s.eyebrow}</div>
+          <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">{s.title}</h2>
+          <p className="mt-3 mb-8 max-w-2xl text-sm leading-7 text-[#66736c]">{s.text}</p>
+          <MediaGrid items={s.items} columns={s.columns} />
+        </section>
+      ))}
+    </div>
+  );
+}

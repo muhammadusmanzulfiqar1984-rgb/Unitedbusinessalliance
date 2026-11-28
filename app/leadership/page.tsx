@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { SectionIntro } from "@/components/section-intro";
+import { MediaGrid } from "@/components/media-grid";
+import { leaderMedia } from "@/lib/media";
 
 export const metadata: Metadata = { title: "Leadership" };
 
@@ -8,7 +10,7 @@ const leaders = [
   { role: "Chairman", name: "Mian Muhammad Usman", image: "/images/leadership/Mian-Muhammad-usman.jpg", note: "Founding office-bearer" },
   { role: "President", name: "Asim Raza Ahmed", image: "/images/leadership/Raza Ahmed.jpg", note: "Founding office-bearer" },
   { role: "Vice Chairman", name: "Chaudhary Abdul Rauf", image: "/images/leadership/Chaudhary Abdul Rauf.jpg", note: "Founding office-bearer" },
-  { role: "Vice Chairman, Government Affairs", name: "Ayesha Farooqui", note: "Founding office-bearer" },
+  { role: "Vice Chairman, Government Affairs", name: "Ayesha Farooqui", image: "/images/leadership/Ayesha-Farooqui.jpg", note: "Founding office-bearer" },
   { role: "Chairman Punjab", name: "Chaudhary Muhammad Asad", image: "/images/leadership/Chaudhary Asad.jpg", note: "Provincial office-bearer" },
   { role: "Secretary General", name: "Ahmed Jawad", image: "/images/leadership/Ahmed-jawad.jpg", note: "Founding office-bearer" },
   { role: "Senior Vice Chairman", name: "Khwaja Habib Ur Rehman", note: "Founding office-bearer" },
@@ -50,6 +52,12 @@ export default function LeadershipPage() {
           </article>
         ))}
       </div>
+
+      <section className="mt-20">
+        <div className="eyebrow">In their words</div>
+        <h2 className="mt-3 mb-8 font-serif text-3xl text-[#123b2d]">Messages from the leadership.</h2>
+        <MediaGrid items={leaderMedia} columns={4} />
+      </section>
 
       <p className="mt-8 max-w-4xl text-xs leading-6 text-[#7a817b]">
         Pakistan Business Forum (PBF) is a separate organisation.
