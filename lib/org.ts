@@ -7,8 +7,8 @@ import { db, schema as s } from "@/db";
  * Public read model of UBA's organisation, loaded from the database.
  * Office-bearers are never hard-coded: everything here comes from org_units,
  * positions, office_bearers and the current (endedAt = null) appointments.
- * Unpublished or archived rows are left out of the public site; a position whose
- * holder is unpublished shows as POSITION VACANT.
+ * Unpublished or archived rows are left out of the public site, and unfilled
+ * positions are never labelled publicly.
  */
 
 export type PositionStatus = (typeof s.positionStatus.enumValues)[number];

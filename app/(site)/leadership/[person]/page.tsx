@@ -3,15 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOrg } from "@/lib/org";
-import { leaderMedia } from "@/lib/media";
-import { MediaGrid } from "@/components/media-grid";
 
-export const revalidate = 3600;
-
-export async function generateStaticParams() {
-  const org = await getOrg();
-  return org.people.map((p) => ({ person: p.id }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ person: string }> }): Promise<Metadata> {
   const { person } = await params;
@@ -29,7 +22,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ person
   const held = org.positionsHeldBy(person.id);
   const primary = held[0];
   const unit = primary ? org.unitById(primary.unit) : undefined;
-  const messages = leaderMedia.filter((m) => m.caption.startsWith(person.name));
   const socials = Object.entries(person.social).filter(([, v]) => v);
   const details: [string, string | undefined][] = [
     ["Designation", held.map(org.positionLabel).join(" · ") || undefined],
@@ -79,12 +71,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ person
         </div>
       </div>
 
-      {messages.length > 0 && (
-        <section className="mt-20">
-          <div className="eyebrow">In their words</div>
-          <div className="mt-8"><MediaGrid items={messages} columns={4} /></div>
-        </section>
-      )}
     </div>
   );
 }

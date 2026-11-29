@@ -92,13 +92,15 @@ pos("national", "President", 2, {
     "Organisational expansion and institutional development",
   ],
 });
-pos("national", "Senior Vice Chairman", 3, {
+pos("national", "Senior Vice President", 3, {
+  id: "national--senior-vice-chairman", // original ID kept so the live record is not duplicated
+  holderId: "ayesha-farooqui",
   responsibilities: [
-    "Principal deputy to the President",
+    "Principal deputy to the Chairman",
     "Coordination of Vice Chairmen",
     "Supervision of assigned national portfolios",
     "Leadership coordination",
-    "Assumes delegated responsibilities in the absence of the President",
+    "Assumes delegated responsibilities as directed by the Chairman",
   ],
 });
 export const evcPortfolios = ["Organization", "Trade & Commerce", "Industry", "Government Affairs", "Economic Policy", "International Affairs", "Corporate Affairs"];
@@ -191,7 +193,7 @@ provinces.forEach((p) => {
 });
 
 export const geoLevels: { level: number; name: string; note?: string; where?: string[]; leadership: string[] }[] = [
-  { level: 1, name: "National Headquarters", note: "Pakistan National Headquarters.", leadership: ["Chairman", "President", "Senior Vice Chairman", "Executive Vice Chairmen", "Vice Chairmen", "Secretary General", "National Secretariat", "National Executive Council"] },
+  { level: 1, name: "National Headquarters", note: "Pakistan National Headquarters.", leadership: ["Chairman", "President", "Senior Vice President", "Executive Vice Chairmen", "Vice Chairmen", "Secretary General", "National Secretariat", "National Executive Council"] },
   { level: 2, name: "Provincial Organisation", note: "Provincial chapters in all seven provinces and territories.", leadership: provincialLeadership },
   { level: 3, name: "Regional Organisation", note: "Where required, provinces may be divided into administrative regions.", leadership: ["Regional Chairman", "Regional President", "Senior Vice Chairman", "Vice Chairmen", "Regional General Secretary", "Regional Executive Committee"] },
   { level: 4, name: "Divisional Organisation", leadership: ["Divisional Chairman", "Divisional President", "Senior Vice Chairman", "Vice Chairmen", "General Secretary", "Joint Secretary", "Secretary Finance", "Secretary Organization", "Executive Committee"] },
@@ -206,7 +208,7 @@ export const chapterSecretariat = ["Additional General Secretary", "Joint Secret
 export const districtChapters: { name: string; province: string }[] = [];
 
 // ---------------------------------------------------------------- II. national executive council
-export const necComposition = ["Chairman", "President", "Senior Vice Chairman", "Executive Vice Chairmen", "Vice Chairmen", "Secretary General", "Additional Secretary Generals", "National Secretaries", "National Wing Presidents", "Provincial Presidents", "Selected Executive Members"];
+export const necComposition = ["Chairman", "President", "Senior Vice President", "Executive Vice Chairmen", "Vice Chairmen", "Secretary General", "Additional Secretary Generals", "National Secretaries", "National Wing Presidents", "Provincial Presidents", "Selected Executive Members"];
 export const necResponsibilities = ["National policy and strategy", "Organisational expansion", "Membership growth", "National campaigns", "Business advocacy", "Economic policy", "Trade and industry initiatives", "Provincial coordination", "Approval of major organisational initiatives", "Review of performance and progress"];
 
 // ---------------------------------------------------------------- IX. membership

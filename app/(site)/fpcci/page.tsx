@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "FPCCI Elections" };
 
 const positions = [
   ["Fair", "A transparent electoral process that every FPCCI member can trust."],
-  ["United", "Pakistan’s business community is strongest when it speaks with one voice."],
+  ["United", "Chambers carry the members’ voice. A federation is only as strong as the chambers and associations that constitute it."],
   ["Constructive", "Whoever the members choose, UBA will work with the elected leadership on the business community’s agenda."],
 ];
 

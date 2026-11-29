@@ -5,7 +5,7 @@ import { filled, getOrg } from "@/lib/org";
 import { necComposition, necResponsibilities } from "@/lib/org-framework";
 
 export const metadata: Metadata = { title: "National Executive Council" };
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function NecPage() {
   const org = await getOrg();

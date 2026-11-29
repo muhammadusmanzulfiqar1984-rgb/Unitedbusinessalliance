@@ -4,7 +4,7 @@ import { PositionList, SubNav, organisationNav } from "@/components/org";
 import { getOrg } from "@/lib/org";
 
 export const metadata: Metadata = { title: "National Departments" };
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function DepartmentsPage() {
   const org = await getOrg();

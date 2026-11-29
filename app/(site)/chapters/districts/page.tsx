@@ -6,7 +6,7 @@ import { getOrg, type UnitKind } from "@/lib/org";
 import { geoLevels } from "@/lib/org-framework";
 
 export const metadata: Metadata = { title: "District Chapters" };
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 const localKinds: UnitKind[] = ["region", "division", "district", "city", "town", "local"];
 

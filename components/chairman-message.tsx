@@ -6,7 +6,6 @@ import Link from "next/link";
  * published wording (UBA Facebook posts, November 2026); nothing is paraphrased.
  */
 const lines = [
-  "The business community is strongest when it stands together and speaks with one voice.",
   "Fair institutions are not a courtesy. They are the foundation of confidence and growth.",
   "Trade will belong to those who modernise it, with discipline, technology and a long view.",
 ];

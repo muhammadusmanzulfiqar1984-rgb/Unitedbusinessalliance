@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Org, Person, Position } from "@/lib/org";
 
-/** Executive profile card. Empty positions show POSITION VACANT. */
+/** Executive profile card. Renders only for filled positions; unfilled posts are not shown publicly. */
 export function PositionCard({ position, person, size = "md" }: { position: Position; person?: Person; size?: "lg" | "md" }) {
+  if (!person) return null;
   const body = (
     <>
       <div className={`relative overflow-hidden bg-[#f0eee6] ${size === "lg" ? "aspect-[4/5]" : "aspect-[4/5]"}`}>
@@ -14,13 +15,13 @@ export function PositionCard({ position, person, size = "md" }: { position: Posi
         ) : (
           <div className="flex h-full flex-col items-center justify-center border-b border-dashed border-[#d8c89e] bg-[#f6f3ea] text-center">
             <div className="h-14 w-14 rounded-full border border-dashed border-[#c9b27a]" />
-            <span className="mt-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9a7d42]">Position vacant</span>
+            
           </div>
         )}
       </div>
       <div className="p-6">
         <div className="eyebrow">{position.title}</div>
-        <h3 className={`mt-2 font-serif text-[#123b2d] ${size === "lg" ? "text-2xl" : "text-xl"}`}>{person ? person.name : "POSITION VACANT"}</h3>
+        <h3 className={`mt-2 font-serif text-[#123b2d] ${size === "lg" ? "text-2xl" : "text-xl"}`}>{person.name}</h3>
         {person && <p className="mt-2 text-[11px] uppercase tracking-[0.12em] text-[#8a806c]">View profile →</p>}
       </div>
     </>
@@ -44,7 +45,7 @@ export function PositionList({ positions, org }: { positions: Position[]; org: O
             {person ? (
               <Link href={`/leadership/${person.id}`} className="shrink-0 font-semibold text-[#123b2d] hover:text-[#9a7d42]">{person.name}</Link>
             ) : (
-              <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#a8916a]">Position vacant</span>
+              null
             )}
           </li>
         );

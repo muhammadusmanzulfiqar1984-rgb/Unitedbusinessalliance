@@ -7,13 +7,13 @@ import { leaderMedia } from "@/lib/media";
 import { getOrg } from "@/lib/org";
 
 export const metadata: Metadata = { title: "Leadership" };
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function LeadershipPage() {
   const org = await getOrg();
   const national = org.positionsIn("national");
   const top = national.filter((p) => p.title === "Chairman" || p.title === "President");
-  const svc = national.filter((p) => p.title === "Senior Vice Chairman");
+  const svc = national.filter((p) => p.title === "Senior Vice President");
   const evcs = national.filter((p) => p.title.startsWith("Executive Vice Chairman"));
   const vcs = national.filter((p) => p.title.startsWith("Vice Chairman") || p.title.startsWith("Additional Vice Chairman"));
   const provincial = org.unitsOfKind("province").flatMap((u) => org.positionsIn(u.id)).filter((p) => p.holderId);
@@ -21,14 +21,14 @@ export default async function LeadershipPage() {
 
   return (
     <div className="container py-20">
-      <SectionIntro eyebrow="Governance" title="Leadership and accountability." text="The national office-bearers of United Business Alliance. Positions not yet filled are shown as vacant." />
+      <SectionIntro eyebrow="Governance" title="Leadership and accountability." text="The national office-bearers of United Business Alliance." />
       <SubNav links={leadershipNav} current="/leadership" />
 
       <section className="mt-14 grid gap-5 sm:grid-cols-2">{top.map((p) => card(p, "lg"))}</section>
 
       {svc.length > 0 && (
         <section className="mt-16">
-          <div className="eyebrow">Principal deputy to the President</div>
+          <div className="eyebrow">Principal deputy to the Chairman</div>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{svc.map((p) => card(p))}</div>
         </section>
       )}
@@ -36,7 +36,8 @@ export default async function LeadershipPage() {
       <section className="mt-16">
         <div className="eyebrow">Executive Vice Chairmen</div>
         <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">National portfolios</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{evcs.map((p) => card(p))}</div>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{evcs.filter((p) => p.holderId).map((p) => card(p))}</div>
+        {evcs.some((p) => !p.holderId) && <div className="mt-8 border border-[#e5dfd2] bg-white p-6 md:p-8"><div className="md:columns-2 md:gap-10"><PositionList positions={evcs.filter((p) => !p.holderId)} org={org} /></div></div>}
       </section>
 
       <section className="mt-16">

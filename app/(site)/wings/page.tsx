@@ -6,7 +6,7 @@ import { filled, getOrg } from "@/lib/org";
 import { wingLeadership } from "@/lib/org-framework";
 
 export const metadata: Metadata = { title: "Sectoral Wings" };
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function WingsPage() {
   const org = await getOrg();
@@ -37,7 +37,7 @@ export default async function WingsPage() {
                   {lead ? (
                     <p className="mt-2 text-xs text-[#52645a]">{lead.title}: <Link href={`/leadership/${lead.holderId}`} className="font-semibold text-[#123b2d]">{org.personById(lead.holderId)?.name}</Link>{leaders.length > 1 ? ` + ${leaders.length - 1} more` : ""}</p>
                   ) : (
-                    <p className="mt-2 text-[10px] font-semibold uppercase tracking-[.16em] text-[#a8916a]">National President — position vacant</p>
+                    null
                   )}
                 </article>
               );

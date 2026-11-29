@@ -5,7 +5,7 @@ import { OrgTree, type TreeNode } from "@/components/org-tree";
 import { getOrg, type Org, type Unit, type UnitKind } from "@/lib/org";
 
 export const metadata: Metadata = { title: "Organisational Structure" };
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 const pageFor: Partial<Record<UnitKind, string>> = {
   department: "/departments", wing: "/wings", committee: "/committees", province: "/chapters/provinces",
@@ -15,7 +15,7 @@ const pageFor: Partial<Record<UnitKind, string>> = {
 function buildTree(org: Org): TreeNode {
   const leaf = (p: Org["positions"][number]): TreeNode => {
     const person = org.personById(p.holderId);
-    return { label: p.title, holder: person?.name, href: person ? `/leadership/${person.id}` : undefined, note: person ? undefined : "Vacant" };
+    return { label: p.title, holder: person?.name, href: person ? `/leadership/${person.id}` : undefined };
   };
   /** A unit with its positions and, recursively, its sub-units. */
   const unitNode = (u: Unit, label = u.name): TreeNode => ({
@@ -37,7 +37,7 @@ function buildTree(org: Org): TreeNode {
     ...office("office-chairman"),
     withHolder(president, [
       ...office("office-president"),
-      ...national.filter((p) => p.title === "Senior Vice Chairman").map(leaf),
+      ...national.filter((p) => p.title === "Senior Vice President").map(leaf),
       { label: "Executive Vice Chairmen", href: "/leadership", children: national.filter((p) => p.title.startsWith("Executive Vice Chairman")).map(leaf) },
       { label: "Vice Chairmen", href: "/leadership", children: national.filter((p) => p.title.startsWith("Vice Chairman") || p.title.startsWith("Additional Vice Chairman")).map(leaf) },
       { label: "National Executive Council", href: "/leadership/national-executive-council" },

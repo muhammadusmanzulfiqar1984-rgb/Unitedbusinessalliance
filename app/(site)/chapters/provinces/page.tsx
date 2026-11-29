@@ -5,7 +5,7 @@ import { getOrg } from "@/lib/org";
 import { chapterSecretariat } from "@/lib/org-framework";
 
 export const metadata: Metadata = { title: "Provincial Chapters" };
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function ProvincesPage() {
   const org = await getOrg();

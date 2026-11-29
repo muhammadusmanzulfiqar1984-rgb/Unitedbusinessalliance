@@ -7,7 +7,6 @@ export const launchMedia: MediaItem[] = [
   { src: g("launch-2-not-every-voice.jpg"), alt: "Chaudhary Abdul Rauf, Vice Chairman: Not every voice reaches the table", caption: "Not every voice reaches the table. SMEs, small chambers, exporters, young entrepreneurs, women in business. Chaudhary Abdul Rauf, Vice Chairman." },
   { src: g("launch-3-market-microphone.jpg"), alt: "Malik Muhammad Naseer, Additional Vice Chairman: Between the market and the microphone", caption: "Between the market and the microphone. Those who build the economy, and those who speak for it. Malik Muhammad Naseer, Additional Vice Chairman." },
   { src: g("launch-4-built-quietly.jpg"), alt: "Ayesha Farooqui, Vice Chairman, Government Affairs: Some things are being built quietly", caption: "Some things are being built quietly. The community deserves a voice that is its own. Ayesha Farooqui, Vice Chairman, Government Affairs." },
-  { src: g("launch-5-filled-the-gap.jpg"), alt: "Mian Muhammad Usman, Chairman: We filled the gap", caption: "We filled the gap. The business community now has a voice that is its own. Mian Muhammad Usman, Chairman." },
 ];
 
 export const fpcciMedia: MediaItem[] = [
@@ -21,10 +20,6 @@ export const fpcciMedia: MediaItem[] = [
 ];
 
 export const leaderMedia: MediaItem[] = [
-  { src: g("leader-mian-usman-one-voice.jpg"), alt: "Mian Muhammad Usman, Chairman: the business community is strongest when it stands together", caption: "Mian Muhammad Usman, Chairman: “The business community is strongest when it stands together and speaks with one voice.”" },
-  { src: g("leader-mian-usman-fair-institutions.jpg"), alt: "Mian Muhammad Usman, Chairman: fair institutions are the foundation of confidence and growth", caption: "Mian Muhammad Usman, Chairman: “Fair institutions are not a courtesy. They are the foundation of confidence and growth.”" },
-  { src: g("leader-mian-usman-trade.jpg"), alt: "Mian Muhammad Usman, Chairman: trade will belong to those who modernise it", caption: "Mian Muhammad Usman, Chairman: “Trade will belong to those who modernise it, with discipline, technology and a long view.”" },
-  { src: g("leader-asim-raza-ahmed-president.jpg"), alt: "Asim Raza Ahmed, President: Pakistan’s business community is strongest when it speaks with one voice", caption: "Asim Raza Ahmed, President: “Pakistan’s business community is strongest when it speaks with one voice.”" },
   { src: g("leader-asim-raza-ahmed-message.jpg"), alt: "Asim Raza Ahmed, President: a united business community is the country’s most reliable partner", caption: "Asim Raza Ahmed, President: “A united business community is the country’s most reliable partner in growth and stability.”" },
   { src: g("leader-ayesha-farooqui-spotlight.jpg"), alt: "Leadership spotlight: Ayesha Farooqui, Vice Chairman, Government Affairs", caption: "Leadership spotlight: Ayesha Farooqui, Vice Chairman, Government Affairs." },
   { src: g("leader-ayesha-farooqui-message.jpg"), alt: "Ayesha Farooqui: confidence to invest comes from institutions that are fair", caption: "Ayesha Farooqui, Vice Chairman, Government Affairs: “Confidence to invest comes from institutions that are fair, policies that are clear, and a government that listens.”" },
