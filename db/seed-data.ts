@@ -45,6 +45,7 @@ export const people: Person[] = [
   { id: "asim-raza-ahmed", name: "Asim Raza Ahmed", photo: "/images/leadership/Asim-Raza-Ahmed-2026.jpg" },
   { id: "chaudhary-abdul-rauf", name: "Chaudhary Abdul Rauf", photo: "/images/leadership/Chaudhary-Abdul-Rauf-2026.jpg" },
   { id: "ayesha-farooqui", name: "Ayesha Farooqui", photo: "/images/leadership/Ayesha-Farooqui.jpg" },
+  { id: "malik-muhammad-naseer", name: "Malik Muhammad Naseer", photo: "/images/leadership/Malik-Muhammad-Naseer.jpg" },
   { id: "chaudhary-muhammad-asad", name: "Chaudhary Muhammad Asad", photo: "/images/leadership/Chaudhary Asad.jpg", province: "Punjab" },
 ];
 
@@ -103,6 +104,7 @@ pos("national", "Senior Vice Chairman", 3, {
 export const evcPortfolios = ["Organization", "Trade & Commerce", "Industry", "Government Affairs", "Economic Policy", "International Affairs", "Corporate Affairs"];
 evcPortfolios.forEach((p, i) => pos("national", `Executive Vice Chairman — ${p}`, 10 + i));
 
+pos("national", "Additional Vice Chairman", 29, { holderId: "malik-muhammad-naseer" });
 pos("national", "Vice Chairman", 30, { holderId: "chaudhary-abdul-rauf" });
 export const vcPortfolios = [
   "Business & Trade", "Industry & Manufacturing", "SMEs", "Entrepreneurship", "Agriculture & Agro-Industry", "Investment & Finance",

@@ -15,7 +15,7 @@ export default async function LeadershipPage() {
   const top = national.filter((p) => p.title === "Chairman" || p.title === "President");
   const svc = national.filter((p) => p.title === "Senior Vice Chairman");
   const evcs = national.filter((p) => p.title.startsWith("Executive Vice Chairman"));
-  const vcs = national.filter((p) => p.title.startsWith("Vice Chairman"));
+  const vcs = national.filter((p) => p.title.startsWith("Vice Chairman") || p.title.startsWith("Additional Vice Chairman"));
   const provincial = org.unitsOfKind("province").flatMap((u) => org.positionsIn(u.id)).filter((p) => p.holderId);
   const card = (p: (typeof national)[number], size?: "lg") => <PositionCard key={p.id} position={p} person={org.personById(p.holderId)} size={size} />;
 

@@ -39,7 +39,7 @@ function buildTree(org: Org): TreeNode {
       ...office("office-president"),
       ...national.filter((p) => p.title === "Senior Vice Chairman").map(leaf),
       { label: "Executive Vice Chairmen", href: "/leadership", children: national.filter((p) => p.title.startsWith("Executive Vice Chairman")).map(leaf) },
-      { label: "Vice Chairmen", href: "/leadership", children: national.filter((p) => p.title.startsWith("Vice Chairman")).map(leaf) },
+      { label: "Vice Chairmen", href: "/leadership", children: national.filter((p) => p.title.startsWith("Vice Chairman") || p.title.startsWith("Additional Vice Chairman")).map(leaf) },
       { label: "National Executive Council", href: "/leadership/national-executive-council" },
       {
         ...(sg ? leaf(sg) : { label: "Secretary General" }), href: "/leadership/secretariat",
