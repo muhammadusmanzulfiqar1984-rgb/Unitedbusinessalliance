@@ -2,6 +2,14 @@ export type MediaItem = { src: string; alt: string; caption: string };
 
 const g = (file: string) => `/images/gallery/${file}`;
 
+export const launchMedia: MediaItem[] = [
+  { src: g("launch-1-representation-close.jpg"), alt: "Asim Raza Ahmed, President: Representation should feel close", caption: "Representation should feel close. For many traders and industrialists, it still feels far away. Asim Raza Ahmed, President." },
+  { src: g("launch-2-not-every-voice.jpg"), alt: "Chaudhary Abdul Rauf, Vice Chairman: Not every voice reaches the table", caption: "Not every voice reaches the table. SMEs, small chambers, exporters, young entrepreneurs, women in business. Chaudhary Abdul Rauf, Vice Chairman." },
+  { src: g("launch-3-market-microphone.jpg"), alt: "Malik Muhammad Naseer, Additional Vice Chairman: Between the market and the microphone", caption: "Between the market and the microphone. Those who build the economy, and those who speak for it. Malik Muhammad Naseer, Additional Vice Chairman." },
+  { src: g("launch-4-built-quietly.jpg"), alt: "Ayesha Farooqui, Vice Chairman, Government Affairs: Some things are being built quietly", caption: "Some things are being built quietly. The community deserves a voice that is its own. Ayesha Farooqui, Vice Chairman, Government Affairs." },
+  { src: g("launch-5-filled-the-gap.jpg"), alt: "Mian Muhammad Usman, Chairman: We filled the gap", caption: "We filled the gap. The business community now has a voice that is its own. Mian Muhammad Usman, Chairman." },
+];
+
 export const fpcciMedia: MediaItem[] = [
   { src: g("fpcci-business-community-first.jpg"), alt: "Business community first. Fair, transparent elections.", caption: "Business community first: fair, transparent elections." },
   { src: g("fpcci-what-business-needs-next.jpg"), alt: "What business needs next: five priorities for the next FPCCI leadership", caption: "What business needs next: five priorities for the next FPCCI leadership." },
