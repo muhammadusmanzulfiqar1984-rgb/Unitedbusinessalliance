@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CONTACT } from "@/lib/contact";
-
-const FACEBOOK = "https://www.facebook.com/people/United-Business-Alliance/61596398227119/";
+import { SocialLinks } from "@/components/social-links";
 
 /** Two link columns of equal length keep the footer balanced. */
 const organisation: [string, string][] = [
@@ -43,7 +42,7 @@ export function SiteFooter() {
             <div className="font-serif text-lg leading-tight tracking-[.06em] text-[#e0c37f]">One Vision.<br />One Voice.</div>
           </div>
           <p className="mt-5 text-sm leading-7 text-white/65">A national platform for business dialogue, trade development and responsible economic policy engagement.</p>
-          <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 border border-white/20 px-3 py-2 text-[11px] font-semibold uppercase tracking-[.14em] text-white/80 hover:border-[#e0c37f] hover:text-[#e0c37f]">Facebook ↗</a>
+          <div className="mt-5"><SocialLinks /></div>
         </Column>
 
         <Column title="Organisation">

@@ -8,4 +8,16 @@ export const CONTACT = {
   web: "www.uba.org.pk",
   webHref: "https://www.uba.org.pk",
 };
-export const MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONTACT.address);
+
+/**
+ * UBA's official social accounts. An entry with an empty href is not shown,
+ * so add the address here and the icon appears in the footer and Contact page.
+ */
+export const SOCIALS: { network: "facebook" | "instagram" | "x" | "linkedin"; label: string; href: string }[] = [
+  { network: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596398227119" },
+  { network: "instagram", label: "Instagram", href: "https://www.instagram.com/unitedbusinessalliance" },
+  { network: "x", label: "X", href: "https://x.com/PakBusalliance" },
+  { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/unitedbusinessalliance" },
+];
+
+export const MAP_URL ="https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONTACT.address);
