@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SectionIntro } from "@/components/section-intro";
 import { MediaGrid } from "@/components/media-grid";
 import { fivePriorities, fpcciMedia } from "@/lib/media";
+import { ELECTION_SOURCE, MILESTONES, UBA_ELECTION_POINTS } from "@/lib/election";
 
 export const metadata: Metadata = { title: "Elections", description: "United Business Alliance’s position on elections in the business community’s institutions: chambers, associations and federations." };
 
@@ -76,8 +77,31 @@ export default function ElectionsPage() {
 
       <section className="mt-20 border-t-2 border-[#b99a55] pt-12">
         <div className="eyebrow">Current election</div>
-        <h2 className="mt-3 font-serif text-4xl leading-tight text-[#123b2d]">FPCCI elections 2026–2028</h2>
+        <h2 className="mt-3 font-serif text-4xl leading-tight text-[#123b2d]">FPCCI elections 2027–2028</h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[#66736c]">UBA’s position for the Federation of Pakistan Chambers of Commerce & Industry elections: a fair, transparent process every member can trust. Read the full <Link href="/news/fpcci-elections-2026" className="text-[#8d733d] underline underline-offset-4">statement</Link>.</p>
+
+        <div id="schedule" className="mt-12 scroll-mt-32">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h3 className="font-serif text-3xl text-[#123b2d]">Official election schedule</h3>
+            <a href={ELECTION_SOURCE} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">Source: FPCCI ↗</a>
+          </div>
+          <ol className="mt-6 overflow-hidden border border-[#e5dfd2] bg-white">
+            {MILESTONES.map((m, i) => (
+              <li key={m.due} className={`grid gap-1 border-b border-[#efe9dc] px-5 py-4 last:border-b-0 md:grid-cols-[260px_1fr] md:gap-6 ${i === 0 || m.short.startsWith("Polling") ? "bg-[#fdf3f3]" : ""}`}>
+                <div className={`text-sm font-semibold ${i === 0 || m.short.startsWith("Polling") ? "text-[#b00d26]" : "text-[#123b2d]"}`}>{m.when}</div>
+                <div className="text-sm leading-6 text-[#52645a]">{m.title}</div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-xs leading-5 text-[#7a817b]">Times are Pakistan Standard Time. As FPCCI’s schedule notes, if any of these working days becomes a holiday, the next working day applies. Always confirm with FPCCI’s official notices.</p>
+        </div>
+
+        <div className="mt-14 border-l-4 border-[#c8102e] bg-[#123b2d] p-8 text-white md:p-10">
+          <div className="text-[11px] font-bold uppercase tracking-[.2em] text-[#f3b4bd]">United Business Alliance in the FPCCI elections</div>
+          <ul className="mt-5 space-y-3">
+            {UBA_ELECTION_POINTS.map((t) => <li key={t} className="flex gap-3 text-[15px] leading-7 text-white/90"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d9c184]" />{t}.</li>)}
+          </ul>
+        </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[2fr_3fr]">
           <div>
