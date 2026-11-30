@@ -35,16 +35,16 @@ export default function ElectionsPage() {
 
       <section className="mt-14 grid overflow-hidden border border-[#e5dfd2] bg-[#123b2d] md:grid-cols-[2fr_3fr]">
         <div className="relative aspect-[4/5] bg-[#0f3226] md:aspect-auto md:min-h-[420px]">
-          <Image src="/images/leadership/Asim-Raza-Ahmed-2026.jpg" alt="Asim Raza Ahmed, President, United Business Alliance" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover object-top" />
+          <Image src="/images/leadership/Mian-Muhammad-Usman-bw.jpg" alt="Mian Muhammad Usman, Chairman, United Business Alliance" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover object-top" />
         </div>
         <div className="flex flex-col justify-center p-8 md:p-12">
-          <div className="eyebrow">From the President</div>
+          <div className="eyebrow">From the Chairman</div>
           <blockquote className="mt-5 font-serif text-2xl leading-snug text-white md:text-3xl">
-            <span className="text-[#b99a55]">“</span>Pakistan’s business community is strongest when it speaks with one voice. UBA stands for fair representation, dialogue and an agenda that puts the national economy first.<span className="text-[#b99a55]">”</span>
+            <span className="text-[#b99a55]">“</span>The business community deserves leadership that earns its vote. UBA enters these elections with three bold candidates, a clear agenda and one aim: an FPCCI that works for every member.<span className="text-[#b99a55]">”</span>
           </blockquote>
           <div className="mt-8 border-t border-white/15 pt-5">
-            <div className="font-serif text-lg text-white">Asim Raza Ahmed</div>
-            <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#b99a55]">President · United Business Alliance</div>
+            <div className="font-serif text-lg text-white">Mian Muhammad Usman</div>
+            <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#b99a55]">Chairman · United Business Alliance</div>
           </div>
         </div>
       </section>
