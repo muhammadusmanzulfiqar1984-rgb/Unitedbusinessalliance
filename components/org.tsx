@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Org, Person, Position } from "@/lib/org";
 
 /** Executive profile card. Renders only for filled positions; unfilled posts are not shown publicly. */
-export function PositionCard({ position, person, size = "md" }: { position: Position; person?: Person; size?: "lg" | "md" }) {
+export function PositionCard({ position, person, size = "md", also }: { position: Position; person?: Person; size?: "lg" | "md"; also?: string }) {
   if (!person) return null;
   const body = (
     <>
@@ -22,6 +22,7 @@ export function PositionCard({ position, person, size = "md" }: { position: Posi
       <div className="p-6">
         <div className="eyebrow">{position.title}</div>
         <h3 className={`mt-2 font-serif text-[#123b2d] ${size === "lg" ? "text-2xl" : "text-xl"}`}>{person.name}</h3>
+        {also && <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-[#9a7d42]">{also}</p>}
         {person && <p className="mt-2 text-[11px] uppercase tracking-[0.12em] text-[#8a806c]">View profile →</p>}
       </div>
     </>

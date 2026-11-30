@@ -31,13 +31,14 @@ export default async function WingsPage() {
               const leaders = filled(org.positionsIn(w.id));
               const lead = leaders[0];
               return (
-                <article key={w.id} id={w.id} className="scroll-mt-28 border border-[#e5dfd2] bg-white p-6">
+                <article key={w.id} id={w.id} className="scroll-mt-28 flex flex-col border border-[#e5dfd2] bg-white p-6">
                   <div className="text-xs tracking-[.2em] text-[#b99a55]">{String(n).padStart(2, "0")}</div>
                   <h3 className="mt-3 font-serif text-xl text-[#123b2d]">{w.name}</h3>
+                  {w.summary && <p className="mt-2 text-xs leading-5 text-[#66736c]">{w.summary}</p>}
                   {lead ? (
                     <p className="mt-2 text-xs text-[#52645a]">{lead.title}: <Link href={`/leadership/${lead.holderId}`} className="font-semibold text-[#123b2d]">{org.personById(lead.holderId)?.name}</Link>{leaders.length > 1 ? ` + ${leaders.length - 1} more` : ""}</p>
                   ) : (
-                    null
+                    <Link href={`/nominate?position=${encodeURIComponent(org.positionsIn(w.id)[0]?.id ?? "")}`} className="mt-3 inline-block text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">Lead this wing →</Link>
                   )}
                 </article>
               );

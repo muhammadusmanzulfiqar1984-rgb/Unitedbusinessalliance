@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SectionIntro } from "@/components/section-intro";
 import { PositionCard, PositionList, RoleList, SubNav, organisationNav } from "@/components/org";
 import { getOrg } from "@/lib/org";
@@ -22,7 +23,7 @@ export default async function ProvincesPage() {
           const subChapters = org.units.filter((u) => u.parent === prov.id);
           return (
             <section key={prov.id} id={prov.id} className="scroll-mt-28 border border-[#e5dfd2] bg-white p-7 md:p-9">
-              <h2 className="font-serif text-3xl text-[#123b2d]">{prov.name}</h2>
+              <div className="flex flex-wrap items-baseline justify-between gap-3"><h2 className="font-serif text-3xl text-[#123b2d]">{prov.name}</h2>{!leaders.length && <Link href={`/nominate?position=${encodeURIComponent(list[0]?.id ?? "")}`} className="text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">Help lead UBA in {prov.name} →</Link>}</div>
               <div className={`mt-6 grid gap-8 ${leaders.length ? "lg:grid-cols-[260px_1fr]" : ""}`}>
                 {leaders.length > 0 && <div className="space-y-5">{leaders.map((p) => <PositionCard key={p.id} position={p} person={org.personById(p.holderId)} />)}</div>}
                 <div className="md:columns-2 md:gap-10"><PositionList positions={list.filter((p) => !p.holderId)} org={org} /></div>

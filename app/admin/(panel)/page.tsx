@@ -25,6 +25,7 @@ export default async function Dashboard() {
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <Card title="Common tasks">
           <ul className="space-y-2 text-sm">
+            <li><Link className="text-[#123b2d] underline-offset-4 hover:underline" href="/admin/nominations?status=new">Review new nominations and chapter requests</Link></li>
             <li><Link className="text-[#123b2d] underline-offset-4 hover:underline" href="/admin/positions?show=vacant">Fill a vacant position</Link></li>
             <li><Link className="text-[#123b2d] underline-offset-4 hover:underline" href="/admin/people">Add or edit an office-bearer profile and photo</Link></li>
             <li><Link className="text-[#123b2d] underline-offset-4 hover:underline" href="/admin/units">Create a district, city or local chapter</Link></li>

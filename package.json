@@ -10,7 +10,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs migrate",
     "db:seed": "tsx --env-file=.env.local db/seed.ts",
-    "admin:invite": "tsx --env-file=.env.local scripts/invite-admin.ts"
+    "admin:invite": "tsx --env-file=.env.local scripts/invite-admin.ts",
+    "db:content": "tsx --env-file=.env.local db/apply-content.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",

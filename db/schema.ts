@@ -154,3 +154,27 @@ export const auditLogs = pgTable("audit_logs", {
   detail: jsonb("detail").$type<Record<string, unknown>>().notNull().default({}),
   at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("audit_logs_at_idx").on(t.at)]);
+
+// ---------------------------------------------------------------- nominations & chapter interest
+export const nominationKind = pgEnum("nomination_kind", ["position", "chapter"]);
+export const nominationStatus = pgEnum("nomination_status", ["new", "reviewing", "accepted", "declined"]);
+
+/** Public submissions: nominations for open posts and requests to start a chapter. Reviewed in the admin panel. */
+export const nominations = pgTable("nominations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  kind: nominationKind("kind").notNull(),
+  positionId: text("position_id").references(() => positions.id, { onDelete: "set null" }),
+  name: text("name").notNull(),
+  phone: text("phone"),
+  email: text("email"),
+  organisation: text("organisation"),
+  province: text("province"),
+  city: text("city"),
+  chapterArea: text("chapter_area"),
+  message: text("message"),
+  status: nominationStatus("status").notNull().default("new"),
+  reviewNote: text("review_note"),
+  reviewedBy: uuid("reviewed_by").references(() => users.id),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("nominations_created_idx").on(t.createdAt)]);

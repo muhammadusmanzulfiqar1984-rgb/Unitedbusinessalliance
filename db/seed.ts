@@ -6,6 +6,7 @@
  *   npm run db:seed
  */
 import { makeDb } from "./client";
+import { applyContent } from "./apply-content";
 import { and, isNull } from "drizzle-orm";
 import * as s from "./schema";
 import { allPositions, allUnits, committees, committeeId, membershipCategories, people, wingGroups, wingId } from "./seed-data";
@@ -42,6 +43,8 @@ async function main() {
   await db.insert(s.membershipCategories)
     .values(membershipCategories.map(([name, description], i) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""), name, description, sort: i })))
     .onConflictDoNothing();
+
+  await applyContent(db);
 
   const counts = await Promise.all([
     db.$count(s.orgUnits), db.$count(s.positions), db.$count(s.officeBearers),

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SectionIntro } from "@/components/section-intro";
 import { PositionList, SubNav, organisationNav } from "@/components/org";
 import { getOrg } from "@/lib/org";
@@ -18,7 +19,9 @@ export default async function DepartmentsPage() {
           <section key={d.id} id={d.id} className="scroll-mt-28 border border-[#e5dfd2] bg-white p-7">
             <div className="eyebrow">Department {String(i + 1).padStart(2, "0")}</div>
             <h2 className="mt-3 font-serif text-2xl text-[#123b2d]">{d.name.replace(/^Department of /, "")}</h2>
+            {d.summary && <p className="mt-2 text-sm leading-6 text-[#66736c]">{d.summary}</p>}
             <div className="mt-4"><PositionList positions={org.positionsIn(d.id)} org={org} /></div>
+            {!org.positionsIn(d.id).some((p) => p.holderId) && <Link href={`/nominate?position=${encodeURIComponent(org.positionsIn(d.id)[0]?.id ?? "")}`} className="mt-4 inline-block text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">Nominate a department head →</Link>}
           </section>
         ))}
       </div>

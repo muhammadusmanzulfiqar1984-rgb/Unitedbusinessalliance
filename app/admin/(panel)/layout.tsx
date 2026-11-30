@@ -9,6 +9,7 @@ const NAV: [string, string, Permission][] = [
   ["/admin/positions", "Positions & appointments", "leadership.read"],
   ["/admin/people", "Office-bearers", "people.read"],
   ["/admin/units", "Units & chapters", "leadership.read"],
+  ["/admin/nominations", "Nominations", "leadership.read"],
   ["/admin/history", "Appointment history", "leadership.read"],
   ["/admin/members", "Members", "members.read"],
   ["/admin/users", "Users & access", "users.manage"],

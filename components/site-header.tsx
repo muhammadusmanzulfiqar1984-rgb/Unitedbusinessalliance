@@ -17,6 +17,7 @@ const organisation: L[] = [
   ["/chapters/districts", "District Chapters"],
 ];
 const after: L[] = [["/policy", "Policy & Trade"], ["/fpcci", "FPCCI"]];
+const involved: L[] = [["/why-join", "Why join UBA"], ["/membership", "Membership"], ["/nominate", "Nominate for a post"], ["/start-a-chapter", "Start a chapter"], ["/faq", "FAQ"]];
 const media: L[] = [["/gallery", "Gallery"], ["/news", "Newsroom"], ["/contact", "Contact"]];
 
 function Dropdown({ label, items, wide }: { label: string; items: L[]; wide?: boolean }) {
@@ -47,8 +48,9 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-5 xl:flex" aria-label="Main navigation">
           {before.map(([href, l]) => <Link key={href} href={href} className="nav-link">{l}</Link>)}
-          <Dropdown label="Organisation" items={organisation} wide />
+          <Dropdown label="Our Structure" items={organisation} wide />
           {after.map(([href, l]) => <Link key={href} href={href} className="nav-link">{l}</Link>)}
+          <Dropdown label="Get involved" items={involved} wide />
           <Dropdown label="Media" items={media} />
           <Link href="/membership" className="solid-button">Membership</Link>
         </nav>
@@ -60,10 +62,12 @@ export function SiteHeader() {
         <nav className="max-h-[75vh] overflow-y-auto border-t border-[#e8e3d7] bg-[#fbfaf7] px-6 py-5 xl:hidden">
           <div className="container flex flex-col gap-4">
             {before.map(([href, l]) => <Link key={href} href={href} onClick={close} className="nav-link">{l}</Link>)}
-            <div className="eyebrow pt-2">Organisation</div>
+            <div className="eyebrow pt-2">Our Structure</div>
             {organisation.map(([href, l]) => <Link key={href} href={href} onClick={close} className="nav-link pl-3">{l}</Link>)}
+            <div className="eyebrow pt-2">Get involved</div>
+            {involved.map(([href, l]) => <Link key={href} href={href} onClick={close} className="nav-link pl-3">{l}</Link>)}
             <div className="eyebrow pt-2">More</div>
-            {[...after, ...media, ["/membership", "Membership"] as L].map(([href, l]) => <Link key={href} href={href} onClick={close} className="nav-link">{l}</Link>)}
+            {[...after, ...media].map(([href, l]) => <Link key={href} href={href} onClick={close} className="nav-link">{l}</Link>)}
           </div>
         </nav>
       )}
