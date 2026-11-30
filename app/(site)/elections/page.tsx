@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { SectionIntro } from "@/components/section-intro";
 import { MediaGrid } from "@/components/media-grid";
 import { fivePriorities, fpcciMedia } from "@/lib/media";
-import { ELECTION_SOURCE, MILESTONES, UBA_ELECTION_POINTS, UBA_HEADLINE } from "@/lib/election";
+import { ELECTION_SOURCE, MILESTONES, UBA_CANDIDATES, UBA_ELECTION_POINTS, UBA_HEADLINE } from "@/lib/election";
 
 export const metadata: Metadata = { title: "Elections", description: "United Business Alliance’s position on elections in the business community’s institutions: chambers, associations and federations." };
 
@@ -79,21 +79,34 @@ export default function ElectionsPage() {
         <div className="eyebrow">Current election</div>
         <h2 className="mt-3 font-serif text-4xl leading-tight text-[#123b2d]">FPCCI elections 2027–2028</h2>
         <div className="mt-8 overflow-hidden border border-[#8f0d16] bg-[#c8102e] text-white">
-          <div className="grid md:grid-cols-[1.4fr_1fr]">
-            <div className="p-8 md:p-10">
-              <div className="inline-flex items-center gap-2 bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />Breaking</div>
-              <h3 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">{UBA_HEADLINE.replace(" in the FPCCI elections 2027–28", "")}.</h3>
-              <p className="mt-4 max-w-xl text-[15px] leading-7 text-white/90">United Business Alliance has fielded three candidates for FPCCI office bearers in the 2027–2028 elections. Their names, seats and agendas will be announced here shortly.</p>
-            </div>
-            <div className="grid grid-cols-3 border-t border-white/20 md:border-l md:border-t-0">
-              {["01", "02", "03"].map((n) => (
-                <div key={n} className="flex flex-col items-center justify-center border-l border-white/20 p-6 first:border-l-0">
-                  <span className="font-serif text-5xl text-white">{n}</span>
-                  <span className="mt-2 text-[10px] font-bold uppercase tracking-[.18em] text-white/80">UBA candidate</span>
-                </div>
-              ))}
-            </div>
+          <div className="p-8 md:p-10">
+            <div className="inline-flex items-center gap-2 bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />Breaking</div>
+            <h3 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">{UBA_HEADLINE.replace(" in the FPCCI elections 2027–28", "")}.</h3>
+            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/90">United Business Alliance has fielded three candidates for FPCCI office bearers in the 2027–2028 elections. Two seats are announced below; the third candidate will be announced shortly.</p>
           </div>
+        </div>
+        <div id="candidates" className="mt-6 grid scroll-mt-32 gap-6 md:grid-cols-3">
+          {UBA_CANDIDATES.map((c, i) => (
+            <article key={c.name} className="flex flex-col border border-[#e5dfd2] bg-white">
+              <div className="relative aspect-square bg-[#123b2d]">
+                <Image src={c.poster} alt={`${c.name}, UBA candidate for ${c.seat}, FPCCI elections`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <div className="text-[10px] font-bold uppercase tracking-[.18em] text-[#c8102e]">UBA candidate 0{i + 1} · {c.seat}</div>
+                <h4 className="mt-2 font-serif text-2xl text-[#123b2d]">{c.name}</h4>
+                <p className="mt-2 text-sm italic text-[#66736c]">{c.line}</p>
+                {c.href && <Link href={c.href} className="mt-4 text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">View profile →</Link>}
+              </div>
+            </article>
+          ))}
+          {Array.from({ length: Math.max(0, 3 - UBA_CANDIDATES.length) }, (_, k) => (
+            <article key={k} className="flex flex-col items-center justify-center border border-[#123b2d] bg-[#123b2d] p-10 text-center text-white">
+              <span className="font-serif text-6xl text-[#d9c184]">0{UBA_CANDIDATES.length + k + 1}</span>
+              <span className="mt-3 text-[10px] font-bold uppercase tracking-[.18em] text-white/80">UBA candidate</span>
+              <span className="mt-2 font-serif text-xl">To be announced shortly</span>
+              <span className="mt-6 text-sm text-[#d9c184]">One Vision. One Voice.</span>
+            </article>
+          ))}
         </div>
         <p className="mt-6 max-w-3xl text-sm leading-7 text-[#66736c]">UBA’s position for the Federation of Pakistan Chambers of Commerce & Industry elections: a fair, transparent process every member can trust. Read the full <Link href="/news/fpcci-elections-2026" className="text-[#8d733d] underline underline-offset-4">statement</Link>.</p>
 

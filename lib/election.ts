@@ -35,9 +35,15 @@ export const MILESTONES: Milestone[] = [
 /** Lead line of the breaking-news bar. */
 export const UBA_HEADLINE = "UBA stands out: three bold candidates in the FPCCI elections 2027–28";
 
+/** UBA's announced candidates for FPCCI office bearers. */
+export const UBA_CANDIDATES = [
+  { name: "Ayesha Farooqui", seat: "Vice President (Women)", line: "The hardest seat. The strongest voice.", poster: "/images/elections/ayesha-farooqui-vp-women.jpg", href: "/leadership/ayesha-farooqui" },
+  { name: "Dewan Azmat Mehmood Chishti", seat: "Vice President Punjab", line: "The hardest ground. The strongest resolve.", poster: "/images/elections/dewan-azmat-mehmood-chishti-vp-punjab.jpg" },
+] as { name: string; seat: string; line: string; poster: string; href?: string }[];
+
 /** UBA's active role, in its own published positions. */
 export const UBA_ELECTION_POINTS = [
-  "United Business Alliance has fielded three candidates for FPCCI office; their names will be announced shortly",
+  "UBA’s third candidate for FPCCI office will be announced shortly",
   "UBA urges every eligible member of chambers and associations to be present and vote on 17 December",
   "Chambers carry the members’ voice: UBA calls on every trade organisation to take part",
   "UBA’s five priorities for the next FPCCI leadership: exports, energy cost, ease of doing business, SMEs & women entrepreneurs, policy continuity",
