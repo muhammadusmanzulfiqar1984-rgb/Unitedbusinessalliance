@@ -38,7 +38,7 @@ export function SiteFooter() {
       <div className="container grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
         <Column title="United Business Alliance">
           <div className="flex items-center gap-3">
-            <Image src="/images/uba-logo.jpg" alt="" width={52} height={52} className="h-13 w-13 rounded-full" />
+            <Image src="/images/uba-logo-2026.png" alt="" width={52} height={52} className="h-13 w-13 rounded-full" />
             <div className="font-serif text-lg leading-tight tracking-[.06em] text-[#e0c37f]">One Vision.<br />One Voice.</div>
           </div>
           <p className="mt-5 text-sm leading-7 text-white/65">A national platform for business dialogue, trade development and responsible economic policy engagement.</p>

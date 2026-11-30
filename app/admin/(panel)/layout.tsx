@@ -22,7 +22,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="min-h-screen bg-[#f7f5ef] lg:grid lg:grid-cols-[250px_1fr]">
       <aside className="border-b border-[#e5dfd2] bg-[#0b2a20] text-white lg:min-h-screen lg:border-b-0">
         <div className="flex items-center gap-3 px-5 py-5">
-          <Image src="/images/uba-logo.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-full" />
+          <Image src="/images/uba-logo-2026.png" alt="" width={36} height={36} className="h-9 w-9 rounded-full" />
           <div className="leading-tight"><div className="font-serif text-[13px] tracking-[.08em]">UBA ADMIN</div><Link href="/" className="text-[10px] tracking-[.14em] text-[#d9c184]">VIEW SITE ↗</Link></div>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible" aria-label="Admin">

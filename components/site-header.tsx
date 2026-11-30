@@ -39,7 +39,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-[#e8e3d7] bg-[#fbfaf7]/95 backdrop-blur">
       <div className="container flex h-[82px] items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="UBA home">
-          <Image src="/images/uba-logo.jpg" alt="" width={48} height={48} priority className="h-12 w-12 rounded-full" />
+          <Image src="/images/uba-logo-2026.png" alt="" width={48} height={48} priority className="h-12 w-12 rounded-full" />
           <div className="leading-tight">
             <div className="font-serif text-[17px] tracking-[.08em] text-[#123b2d]">UNITED BUSINESS</div>
             <div className="text-[11px] tracking-[.29em] text-[#9a7d42]">ALLIANCE</div>
