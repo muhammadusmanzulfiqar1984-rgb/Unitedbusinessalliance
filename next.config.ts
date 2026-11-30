@@ -8,7 +8,10 @@ const nextConfig: NextConfig = {
   // Photo uploads go through a server action (5 MB limit enforced in the action).
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   async redirects() {
-    return [{ source: "/structure", destination: "/organization/structure", permanent: true }];
+    return [
+      { source: "/structure", destination: "/organization/structure", permanent: true },
+      { source: "/fpcci", destination: "/elections", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/admin/:path*", headers: [{ key: "X-Frame-Options", value: "DENY" }, { key: "Referrer-Policy", value: "no-referrer" }, { key: "Cache-Control", value: "no-store" }] }];

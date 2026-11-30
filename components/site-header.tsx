@@ -16,7 +16,7 @@ const organisation: L[] = [
   ["/chapters/provinces", "Provincial Chapters"],
   ["/chapters/districts", "District Chapters"],
 ];
-const after: L[] = [["/policy", "Policy & Trade"], ["/fpcci", "FPCCI"]];
+const after: L[] = [["/policy", "Policy & Trade"], ["/elections", "Elections"]];
 const involved: L[] = [["/why-join", "Why join UBA"], ["/membership", "Membership"], ["/nominate", "Nominate for a post"], ["/start-a-chapter", "Start a chapter"], ["/faq", "FAQ"]];
 const media: L[] = [["/gallery", "Gallery"], ["/news", "Newsroom"], ["/contact", "Contact"]];
 

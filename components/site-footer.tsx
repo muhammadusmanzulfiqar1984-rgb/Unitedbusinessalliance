@@ -16,7 +16,7 @@ const explore: [string, string][] = [
   ["/about", "About UBA"],
   ["/manifesto", "Manifesto"],
   ["/policy", "Policy & Trade"],
-  ["/fpcci", "FPCCI Elections"],
+  ["/elections", "Elections"],
   ["/gallery", "Gallery"],
   ["/news", "Newsroom"],
 ];

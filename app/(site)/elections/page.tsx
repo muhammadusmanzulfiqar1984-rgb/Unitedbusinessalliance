@@ -1,0 +1,111 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { SectionIntro } from "@/components/section-intro";
+import { MediaGrid } from "@/components/media-grid";
+import { fivePriorities, fpcciMedia } from "@/lib/media";
+
+export const metadata: Metadata = { title: "Elections", description: "United Business Alliance’s position on elections in the business community’s institutions: chambers, associations and federations." };
+
+const principles = [
+  ["Fair", "Every election in the business community’s institutions should follow a transparent process that every member can trust."],
+  ["Member-owned", "Chambers and associations belong to their members. Their role in any election is to represent those members, fully and fairly."],
+  ["Present", "Elections stay credible when every eligible member takes part. UBA encourages members to be present on election day."],
+  ["Constructive", "Whoever the members choose, UBA will respect the result and work with the elected leadership on the business community’s agenda."],
+];
+
+const bodies = [
+  ["Federation of Pakistan Chambers of Commerce & Industry", "The apex federation of chambers and trade associations."],
+  ["Chambers of commerce & industry", "City and regional chambers across Pakistan."],
+  ["Women’s chambers", "Chambers representing women entrepreneurs."],
+  ["Small chambers", "Chambers serving smaller cities and towns."],
+  ["Trade associations", "Sector and product associations representing their industries."],
+  ["Market and trader bodies", "Associations of traders in markets and bazaars."],
+];
+
+export default function ElectionsPage() {
+  return (
+    <div className="container py-20">
+      <SectionIntro
+        eyebrow="Business institutions"
+        title="Elections in the business community: one voice, a fair process."
+        text="Chambers of commerce, trade associations and federations are the business community’s own institutions. UBA stands for fair, transparent elections in all of them, and for working with whoever the members elect."
+      />
+
+      <section className="mt-14 grid overflow-hidden border border-[#e5dfd2] bg-[#123b2d] md:grid-cols-[2fr_3fr]">
+        <div className="relative aspect-[4/5] bg-[#0f3226] md:aspect-auto md:min-h-[420px]">
+          <Image src="/images/leadership/Asim-Raza-Ahmed-2026.jpg" alt="Asim Raza Ahmed, President, United Business Alliance" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover object-top" />
+        </div>
+        <div className="flex flex-col justify-center p-8 md:p-12">
+          <div className="eyebrow">From the President</div>
+          <blockquote className="mt-5 font-serif text-2xl leading-snug text-white md:text-3xl">
+            <span className="text-[#b99a55]">“</span>Pakistan’s business community is strongest when it speaks with one voice. UBA stands for fair representation, dialogue and an agenda that puts the national economy first.<span className="text-[#b99a55]">”</span>
+          </blockquote>
+          <div className="mt-8 border-t border-white/15 pt-5">
+            <div className="font-serif text-lg text-white">Asim Raza Ahmed</div>
+            <div className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#b99a55]">President · United Business Alliance</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <div className="eyebrow">Our principles</div>
+        <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">What UBA stands for in every election.</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map(([title, text]) => (
+            <article key={title} className="border border-[#e5dfd2] bg-white p-7">
+              <h3 className="font-serif text-2xl text-[#123b2d]">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-[#66736c]">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16 border border-[#e5dfd2] bg-[#f8f6f0] p-8 md:p-10">
+        <div className="eyebrow">Where this applies</div>
+        <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">The business community’s institutions.</h2>
+        <ul className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+          {bodies.map(([t, d]) => (
+            <li key={t} className="border-t border-[#e5dfd2] pt-4">
+              <div className="font-serif text-lg text-[#123b2d]">{t}</div>
+              <div className="mt-1 text-sm text-[#66736c]">{d}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-20 border-t-2 border-[#b99a55] pt-12">
+        <div className="eyebrow">Current election</div>
+        <h2 className="mt-3 font-serif text-4xl leading-tight text-[#123b2d]">FPCCI elections 2026–2028</h2>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-[#66736c]">UBA’s position for the Federation of Pakistan Chambers of Commerce & Industry elections: a fair, transparent process every member can trust. Read the full <Link href="/news/fpcci-elections-2026" className="text-[#8d733d] underline underline-offset-4">statement</Link>.</p>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-[2fr_3fr]">
+          <div>
+            <h3 className="font-serif text-3xl leading-tight text-[#123b2d]">What business needs next.</h3>
+            <p className="mt-4 text-sm leading-7 text-[#66736c]">Five priorities the business community needs from the next FPCCI leadership.</p>
+          </div>
+          <ol className="divide-y divide-[#e5dfd2] border-y border-[#e5dfd2]">
+            {fivePriorities.map(([title, text], i) => (
+              <li key={title} className="flex gap-5 py-5">
+                <span className="text-xs tracking-[.2em] text-[#b99a55]">0{i + 1}</span>
+                <div><h4 className="font-serif text-xl text-[#123b2d]">{title}</h4><p className="mt-1 text-sm text-[#66736c]">{text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-14">
+          <h3 className="mb-8 font-serif text-2xl text-[#123b2d]">The campaign</h3>
+          <MediaGrid items={fpcciMedia} columns={4} />
+        </div>
+      </section>
+
+      <div className="mt-14 max-w-3xl border-l-2 border-[#b99a55] bg-[#f2efe6] p-8 md:p-10">
+        <h2 className="font-serif text-2xl text-[#123b2d]">Accuracy before advocacy.</h2>
+        <p className="mt-4 text-sm leading-8 text-[#66736c]">
+          Election schedules, eligibility and candidate information should always be taken from the official notices of the body holding the election. UBA does not represent FPCCI or any chamber, association or election commission, and nothing on this website implies their endorsement or affiliation.
+        </p>
+      </div>
+    </div>
+  );
+}
