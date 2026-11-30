@@ -7,7 +7,7 @@
 import { writeFileSync, chmodSync } from "node:fs";
 import { createHash, randomBytes } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { makeDb } from "../db/client";
+import { makeDb } from "../db/client-node";
 import * as s from "../db/schema";
 
 const arg = (k: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };

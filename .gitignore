@@ -15,3 +15,6 @@ test-results/
 .env*.local
 .admin-invite*.txt
 .env*.local
+.dev.vars*
+.open-next
+.wrangler

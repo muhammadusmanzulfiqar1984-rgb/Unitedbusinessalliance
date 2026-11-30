@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "uba-website",
+  "account_id": "c606ef34847cc91452c3e27a2a7a91e6",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-06-11",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Resized images for next/image (Cloudflare Images binding).
+  "images": { "binding": "IMAGES" },
+  // Run close to the Neon database (Frankfurt) rather than at the visitor's edge location.
+  "placement": { "mode": "smart" },
+  "observability": { "enabled": true },
+  "vars": { "SITE_URL": "https://www.uba.org.pk" }
+  // Secrets (set with `wrangler secret put`, never committed): DATABASE_URL, BLOB_READ_WRITE_TOKEN.
+  // Custom domain routes are added at cut-over; until then the site runs on workers.dev.
+}

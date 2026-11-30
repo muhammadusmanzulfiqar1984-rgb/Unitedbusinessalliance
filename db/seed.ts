@@ -5,7 +5,7 @@
  *
  *   npm run db:seed
  */
-import { makeDb } from "./client";
+import { makeDb } from "./client-node";
 import { applyContent } from "./apply-content";
 import { and, isNull } from "drizzle-orm";
 import * as s from "./schema";

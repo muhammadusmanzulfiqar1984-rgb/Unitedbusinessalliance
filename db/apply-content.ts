@@ -5,7 +5,7 @@
  *   npm run db:content
  */
 import { eq } from "drizzle-orm";
-import { makeDb } from "./client";
+import { makeDb } from "./client-node";
 import * as s from "./schema";
 import { committeeMandates, departmentSummaries, portfolioMandates, wingSummaries } from "./content";
 
