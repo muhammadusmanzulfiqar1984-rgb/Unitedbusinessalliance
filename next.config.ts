@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/structure", destination: "/organization/structure", permanent: true },
       { source: "/fpcci", destination: "/elections", permanent: true },
+      // Bare domain → www (single canonical address).
+      { source: "/:path*", has: [{ type: "host", value: "uba.org.pk" }], destination: "https://www.uba.org.pk/:path*", permanent: true },
     ];
   },
   async headers() {

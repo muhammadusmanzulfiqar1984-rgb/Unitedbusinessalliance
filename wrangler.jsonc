@@ -11,7 +11,12 @@
   // Run close to the Neon database (Frankfurt) rather than at the visitor's edge location.
   "placement": { "mode": "smart" },
   "observability": { "enabled": true },
-  "vars": { "SITE_URL": "https://www.uba.org.pk" }
+  "vars": { "SITE_URL": "https://www.uba.org.pk" },
+  "workers_dev": true,
+  // Custom domains: wrangler creates the DNS records and certificates for these.
+  "routes": [
+    { "pattern": "www.uba.org.pk", "custom_domain": true },
+    { "pattern": "uba.org.pk", "custom_domain": true }
+  ],
   // Secrets (set with `wrangler secret put`, never committed): DATABASE_URL, BLOB_READ_WRITE_TOKEN.
-  // Custom domain routes are added at cut-over; until then the site runs on workers.dev.
 }
