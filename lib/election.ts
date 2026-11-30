@@ -32,13 +32,16 @@ export const MILESTONES: Milestone[] = [
   { due: "2026-12-18T23:59:59+05:00", short: "Results announced at the Annual General Body Meeting", title: "Official announcement of results at the Annual General Body Meeting, FPCCI Head Office Karachi", when: "Friday, 18 December 2026, 11:00 a.m." },
 ];
 
+/** Lead line of the breaking-news bar. */
+export const UBA_HEADLINE = "UBA stands out: three bold candidates in the FPCCI elections 2027–28";
+
 /** UBA's active role, in its own published positions. */
 export const UBA_ELECTION_POINTS = [
-  "United Business Alliance stands for a fair, transparent FPCCI election every member can trust",
+  "United Business Alliance has fielded three candidates for FPCCI office; their names will be announced shortly",
   "UBA urges every eligible member of chambers and associations to be present and vote on 17 December",
   "Chambers carry the members’ voice: UBA calls on every trade organisation to take part",
   "UBA’s five priorities for the next FPCCI leadership: exports, energy cost, ease of doing business, SMEs & women entrepreneurs, policy continuity",
-  "UBA will respect the result and work with whoever the members elect",
+  "A clean, transparent FPCCI election every member can trust",
 ];
 
 /** Day difference between two instants, by Pakistan calendar date. */

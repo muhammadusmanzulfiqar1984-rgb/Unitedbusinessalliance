@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ELECTION_TERM, MILESTONES, UBA_ELECTION_POINTS, pkDayDiff } from "@/lib/election";
+import { ELECTION_TERM, MILESTONES, UBA_ELECTION_POINTS, UBA_HEADLINE, pkDayDiff } from "@/lib/election";
 
 const notices = ["A national platform for business dialogue", "Trade competitiveness and market access", "Responsible institutional engagement", "Membership now open"];
 
@@ -48,13 +48,14 @@ export function MotionRoller({ initialNow }: { initialNow: number }) {
   const following = rest.slice(0, 2);
   if (polling && polling !== next && !following.includes(polling)) following.push(polling);
   const items: { text: string; strong?: boolean }[] = [
+    { text: UBA_HEADLINE, strong: true },
     { text: headline, strong: true },
     ...following.map((m) => ({ text: `${m.short}: ${m.when}` })),
     ...UBA_ELECTION_POINTS.map((t) => ({ text: t })),
   ];
 
   return (
-    <Link href="/elections#schedule" className="roller relative flex items-stretch overflow-hidden border-b border-[#8f0d16] bg-[#c8102e] text-white" aria-label={`Breaking: FPCCI elections ${ELECTION_TERM}. ${headline} View the schedule.`}>
+    <Link href="/elections#schedule" className="roller relative flex items-stretch overflow-hidden border-b border-[#8f0d16] bg-[#c8102e] text-white" aria-label={`Breaking: ${UBA_HEADLINE}. ${headline} View the schedule.`}>
       <span className="relative z-10 flex shrink-0 items-center gap-2 bg-white px-3 py-2.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e] shadow-[6px_0_12px_rgba(0,0,0,.18)] sm:px-4">
         <span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />
         Breaking<span className="hidden sm:inline">· FPCCI Elections {ELECTION_TERM}</span>

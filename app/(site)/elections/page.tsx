@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { SectionIntro } from "@/components/section-intro";
 import { MediaGrid } from "@/components/media-grid";
 import { fivePriorities, fpcciMedia } from "@/lib/media";
-import { ELECTION_SOURCE, MILESTONES, UBA_ELECTION_POINTS } from "@/lib/election";
+import { ELECTION_SOURCE, MILESTONES, UBA_ELECTION_POINTS, UBA_HEADLINE } from "@/lib/election";
 
 export const metadata: Metadata = { title: "Elections", description: "United Business Alliance’s position on elections in the business community’s institutions: chambers, associations and federations." };
 
@@ -78,7 +78,24 @@ export default function ElectionsPage() {
       <section className="mt-20 border-t-2 border-[#b99a55] pt-12">
         <div className="eyebrow">Current election</div>
         <h2 className="mt-3 font-serif text-4xl leading-tight text-[#123b2d]">FPCCI elections 2027–2028</h2>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-[#66736c]">UBA’s position for the Federation of Pakistan Chambers of Commerce & Industry elections: a fair, transparent process every member can trust. Read the full <Link href="/news/fpcci-elections-2026" className="text-[#8d733d] underline underline-offset-4">statement</Link>.</p>
+        <div className="mt-8 overflow-hidden border border-[#8f0d16] bg-[#c8102e] text-white">
+          <div className="grid md:grid-cols-[1.4fr_1fr]">
+            <div className="p-8 md:p-10">
+              <div className="inline-flex items-center gap-2 bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />Breaking</div>
+              <h3 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">{UBA_HEADLINE.replace(" in the FPCCI elections 2027–28", "")}.</h3>
+              <p className="mt-4 max-w-xl text-[15px] leading-7 text-white/90">United Business Alliance has fielded three candidates for FPCCI office bearers in the 2027–2028 elections. Their names, seats and agendas will be announced here shortly.</p>
+            </div>
+            <div className="grid grid-cols-3 border-t border-white/20 md:border-l md:border-t-0">
+              {["01", "02", "03"].map((n) => (
+                <div key={n} className="flex flex-col items-center justify-center border-l border-white/20 p-6 first:border-l-0">
+                  <span className="font-serif text-5xl text-white">{n}</span>
+                  <span className="mt-2 text-[10px] font-bold uppercase tracking-[.18em] text-white/80">UBA candidate</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="mt-6 max-w-3xl text-sm leading-7 text-[#66736c]">UBA’s position for the Federation of Pakistan Chambers of Commerce & Industry elections: a fair, transparent process every member can trust. Read the full <Link href="/news/fpcci-elections-2026" className="text-[#8d733d] underline underline-offset-4">statement</Link>.</p>
 
         <div id="schedule" className="mt-12 scroll-mt-32">
           <div className="flex flex-wrap items-end justify-between gap-3">
