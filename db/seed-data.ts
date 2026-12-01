@@ -45,7 +45,7 @@ export const people: Person[] = [
   { id: "asim-raza-ahmed", name: "Asim Raza Ahmed", photo: "/images/leadership/Asim-Raza-Ahmed-2026.jpg" },
   { id: "chaudhary-abdul-rauf", name: "Chaudhary Abdul Rauf", photo: "/images/leadership/Chaudhary-Abdul-Rauf-2026.jpg" },
   { id: "ayesha-farooqui", name: "Ayesha Farooqui", photo: "/images/leadership/Ayesha-Farooqui.jpg" },
-  { id: "malik-muhammad-naseer", name: "Malik Muhammad Naseer", photo: "/images/leadership/Malik-Muhammad-Naseer.jpg" },
+  { id: "malik-muhammad-naseer", name: "Malik Muhammad Naseer" },
   { id: "chaudhary-muhammad-asad", name: "Chaudhary Muhammad Asad", photo: "/images/leadership/Chaudhary Asad.jpg", province: "Punjab" },
 ];
 

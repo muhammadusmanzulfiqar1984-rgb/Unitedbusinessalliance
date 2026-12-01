@@ -5,7 +5,6 @@ const g = (file: string) => `/images/gallery/${file}`;
 export const launchMedia: MediaItem[] = [
   { src: g("launch-1-representation-close.jpg"), alt: "Asim Raza Ahmed, President: Representation should feel close", caption: "Representation should feel close. For many traders and industrialists, it still feels far away. Asim Raza Ahmed, President." },
   { src: g("launch-2-not-every-voice.jpg"), alt: "Chaudhary Abdul Rauf, Vice Chairman: Not every voice reaches the table", caption: "Not every voice reaches the table. SMEs, small chambers, exporters, young entrepreneurs, women in business. Chaudhary Abdul Rauf, Vice Chairman." },
-  { src: g("launch-3-market-microphone.jpg"), alt: "Malik Muhammad Naseer, Additional Vice Chairman: Between the market and the microphone", caption: "Between the market and the microphone. Those who build the economy, and those who speak for it. Malik Muhammad Naseer, Additional Vice Chairman." },
   { src: g("launch-4-built-quietly.jpg"), alt: "Ayesha Farooqui, Vice Chairman, Government Affairs: Some things are being built quietly", caption: "Some things are being built quietly. The community deserves a voice that is its own. Ayesha Farooqui, Vice Chairman, Government Affairs." },
 ];
 
