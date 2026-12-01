@@ -40,7 +40,7 @@ export default function ElectionsPage() {
         <div className="flex flex-col justify-center p-8 md:p-12">
           <div className="eyebrow">From the Chairman</div>
           <blockquote className="mt-5 font-serif text-2xl leading-snug text-white md:text-3xl">
-            <span className="text-[#b99a55]">“</span>The business community deserves leadership that earns its vote. UBA enters these elections with three bold candidates, a clear agenda and one aim: an FPCCI that works for every member.<span className="text-[#b99a55]">”</span>
+            <span className="text-[#b99a55]">“</span>The business community deserves leadership that earns its vote. UBA enters these elections with two bold candidates, a clear agenda and one aim: an FPCCI that works for every member.<span className="text-[#b99a55]">”</span>
           </blockquote>
           <div className="mt-8 border-t border-white/15 pt-5">
             <div className="font-serif text-lg text-white">Mian Muhammad Usman</div>
@@ -82,10 +82,10 @@ export default function ElectionsPage() {
           <div className="p-8 md:p-10">
             <div className="inline-flex items-center gap-2 bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />Breaking</div>
             <h3 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">{UBA_HEADLINE.replace(" in the FPCCI elections 2027–28", "")}.</h3>
-            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/90">United Business Alliance has fielded three candidates for FPCCI office bearers in the 2027–2028 elections. Two seats are announced below; the third candidate will be announced shortly.</p>
+            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/90">United Business Alliance has fielded two candidates for FPCCI office bearers in the 2027–2028 elections: one for Vice President (Women) and one for Vice President Punjab.</p>
           </div>
         </div>
-        <div id="candidates" className="mt-6 grid scroll-mt-32 gap-6 md:grid-cols-3">
+        <div id="candidates" className="mt-6 grid scroll-mt-32 gap-6 md:grid-cols-2">
           {UBA_CANDIDATES.map((c, i) => (
             <article key={c.name} className="flex flex-col border border-[#e5dfd2] bg-white">
               <div className="relative aspect-square bg-[#123b2d]">
@@ -97,14 +97,6 @@ export default function ElectionsPage() {
                 <p className="mt-2 text-sm italic text-[#66736c]">{c.line}</p>
                 {c.href && <Link href={c.href} className="mt-4 text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">View profile →</Link>}
               </div>
-            </article>
-          ))}
-          {Array.from({ length: Math.max(0, 3 - UBA_CANDIDATES.length) }, (_, k) => (
-            <article key={k} className="flex flex-col items-center justify-center border border-[#123b2d] bg-[#123b2d] p-10 text-center text-white">
-              <span className="font-serif text-6xl text-[#d9c184]">0{UBA_CANDIDATES.length + k + 1}</span>
-              <span className="mt-3 text-[10px] font-bold uppercase tracking-[.18em] text-white/80">UBA candidate</span>
-              <span className="mt-2 font-serif text-xl">To be announced shortly</span>
-              <span className="mt-6 text-sm text-[#d9c184]">One Vision. One Voice.</span>
             </article>
           ))}
         </div>

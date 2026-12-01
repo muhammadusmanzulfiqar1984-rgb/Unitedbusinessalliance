@@ -33,7 +33,7 @@ export const MILESTONES: Milestone[] = [
 ];
 
 /** Lead line of the breaking-news bar. */
-export const UBA_HEADLINE = "UBA stands out: three bold candidates in the FPCCI elections 2027–28";
+export const UBA_HEADLINE = "UBA stands out: two bold candidates in the FPCCI elections 2027–28";
 
 /** UBA's announced candidates for FPCCI office bearers. */
 export const UBA_CANDIDATES = [
@@ -43,7 +43,6 @@ export const UBA_CANDIDATES = [
 
 /** UBA's active role, in its own published positions. */
 export const UBA_ELECTION_POINTS = [
-  "UBA’s third candidate for FPCCI office will be announced shortly",
   "UBA urges every eligible member of chambers and associations to be present and vote on 17 December",
   "Chambers carry the members’ voice: UBA calls on every trade organisation to take part",
   "UBA’s five priorities for the next FPCCI leadership: exports, energy cost, ease of doing business, SMEs & women entrepreneurs, policy continuity",
