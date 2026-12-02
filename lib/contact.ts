@@ -9,6 +9,15 @@ export const CONTACT = {
   webHref: "https://www.uba.org.pk",
 };
 
+/** UBA's office email addresses, shown on the Contact page. */
+export const EMAILS: { label: string; address: string; for: string }[] = [
+  { label: "General enquiries & membership", address: "info@uba.org.pk", for: "Information, membership and joining UBA" },
+  { label: "Office of the Chairman", address: "chairman@uba.org.pk", for: "Correspondence for the Chairman" },
+  { label: "Secretariat", address: "secretariat@uba.org.pk", for: "Meetings, letters, chapters and administration" },
+  { label: "Elections", address: "elections@uba.org.pk", for: "FPCCI and other business-community elections" },
+  { label: "Media & press", address: "media@uba.org.pk", for: "Press enquiries, interviews and statements" },
+];
+
 /**
  * UBA's official social accounts. An entry with an empty href is not shown,
  * so add the address here and the icon appears in the footer and Contact page.
