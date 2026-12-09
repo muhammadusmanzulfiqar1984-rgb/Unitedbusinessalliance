@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { SectionIntro } from "@/components/section-intro";
 import { MediaGrid } from "@/components/media-grid";
 import { fivePriorities, fpcciMedia } from "@/lib/media";
-import { ELECTION_SOURCE, MILESTONES, UBA_CANDIDATES, UBA_ELECTION_POINTS, UBA_HEADLINE } from "@/lib/election";
+import { CAMPAIGN_CARDS, ELECTION_SOURCE, MILESTONES, UBA_CANDIDATES, UBA_ELECTION_POINTS, UBA_HEADLINE } from "@/lib/election";
 
 export const metadata: Metadata = { title: "Elections", description: "United Business Alliance’s position on elections in the business community’s institutions: chambers, associations and federations." };
 
@@ -100,6 +100,34 @@ export default function ElectionsPage() {
             </article>
           ))}
         </div>
+        <div id="campaign" className="mt-14 scroll-mt-32">
+          <div className="eyebrow">Campaign</div>
+          <h3 className="mt-3 font-serif text-3xl text-[#123b2d]">Two candidates. One united voice.</h3>
+          <div className="mt-6 grid gap-6 lg:grid-cols-[3fr_1fr]">
+            <video className="w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/campaign/video-poster.jpg">
+              <source src="/videos/uba-campaign-16x9.mp4" type="video/mp4" />
+            </video>
+            <div className="flex flex-col justify-end border border-[#e5dfd2] bg-[#f8f6f0] p-6">
+              <p className="text-sm leading-7 text-[#66736c]">Watch and share UBA’s campaign film. Polling day is 17 December.</p>
+              <a href="/videos/uba-campaign-9x16.mp4" download className="mt-4 text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">Download for WhatsApp &amp; Stories (9:16) ↓</a>
+              <a href="/videos/uba-campaign-16x9.mp4" download className="mt-3 text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">Download widescreen (16:9) ↓</a>
+            </div>
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {CAMPAIGN_CARDS.map((c) => (
+              <figure key={c.slug} className="border border-[#e5dfd2] bg-white">
+                <div className="relative aspect-video bg-[#123b2d]">
+                  <Image src={`/images/elections/campaign/${c.slug}-16x9.jpg`} alt={c.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
+                </div>
+                <figcaption className="flex items-center justify-between gap-3 p-4">
+                  <span className="text-sm text-[#123b2d]">{c.title}</span>
+                  <a href={`/images/elections/campaign/${c.slug}-4x5.jpg`} download className="shrink-0 text-[10px] font-bold uppercase tracking-[.14em] text-[#8d733d] hover:underline">Share card ↓</a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
         <p className="mt-6 max-w-3xl text-sm leading-7 text-[#66736c]">UBA’s position for the Federation of Pakistan Chambers of Commerce & Industry elections: a fair, transparent process every member can trust. Read the full <Link href="/news/fpcci-elections-2026" className="text-[#8d733d] underline underline-offset-4">statement</Link>.</p>
 
         <div id="schedule" className="mt-12 scroll-mt-32">
