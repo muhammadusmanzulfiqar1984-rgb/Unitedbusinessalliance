@@ -64,3 +64,10 @@ export const CAMPAIGN_CARDS: { slug: string; title: string }[] = [
   { slug: "uba-polling-day-17-december", title: "Polling day: 17 December" },
   { slug: "uba-what-we-stand-for", title: "What UBA stands for" },
 ];
+
+/** Lead items of the red news ticker: the voters' appeal for UBA's candidate for Vice President (Women). */
+export const AYESHA_APPEAL = [
+  "The business community stands with Ayesha Farooqui for Vice President (Women), FPCCI",
+  "Voters’ choice for a strong women’s voice in FPCCI: Ayesha Farooqui",
+  "On 17 December, vote Ayesha Farooqui for Vice President (Women)",
+];
