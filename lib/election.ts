@@ -60,4 +60,5 @@ export const AYESHA_APPEAL = [
   "The business community stands with Ayesha Farooqui for Vice President (Women), FPCCI",
   "Voters’ choice for a strong women’s voice in FPCCI: Ayesha Farooqui",
   "Hear Ayesha Farooqui’s appeal: let the business community decide",
+  "UBA Chairman Mian Muhammad Usman: “The business community is strongest when it stands together and speaks with one voice.”",
 ];

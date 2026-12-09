@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOrg } from "@/lib/org";
+import { MediaGrid } from "@/components/media-grid";
+import { chairmanMedia, storyMedia } from "@/lib/media";
+
+const CHAIRMAN_ID = "mian-muhammad-usman";
 
 export const dynamic = "force-dynamic";
 
@@ -57,8 +61,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ person
             <div className="mt-4 flex flex-wrap gap-3">{socials.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noopener noreferrer" className="border border-[#d8c89e] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[#8d733d]">{k}</a>)}</div>
           )}
 
-          <h2 className="mt-10 font-serif text-2xl text-[#123b2d]">Biography</h2>
-          <p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#66736c]">{person.biography ?? "Biography to be published."}</p>
+          {(person.biography || person.id !== CHAIRMAN_ID) && (
+            <>
+              <h2 className="mt-10 font-serif text-2xl text-[#123b2d]">Biography</h2>
+              <p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#66736c]">{person.biography ?? "Biography to be published."}</p>
+            </>
+          )}
 
           {primary && primary.responsibilities.length > 0 && (
             <>
@@ -71,6 +79,21 @@ export default async function ProfilePage({ params }: { params: Promise<{ person
         </div>
       </div>
 
+      {person.id === CHAIRMAN_ID && (
+        <>
+          <section className="mt-20 border-t-2 border-[#b99a55] pt-12">
+            <div className="eyebrow">In his words</div>
+            <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">One voice for the business community.</h2>
+            <div className="mt-8"><MediaGrid items={chairmanMedia} columns={3} /></div>
+          </section>
+          <section className="mt-20">
+            <div className="eyebrow">The road to the Alliance</div>
+            <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">Leaders are made long before they are elected.</h2>
+            <p className="mt-3 mb-8 max-w-2xl text-sm leading-7 text-[#66736c]">Years in Pakistan’s business community, from BMP’s first FPCCI campaign in Faisalabad to the Senate.</p>
+            <MediaGrid items={storyMedia} columns={4} />
+          </section>
+        </>
+      )}
     </div>
   );
 }

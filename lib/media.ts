@@ -48,6 +48,13 @@ export const allianceMedia: MediaItem[] = [
   { src: g("alliance-delivery.jpg"), alt: "Leadership is measured by delivery.", caption: "Leadership is measured by delivery." },
 ];
 
+/** The Chairman's own published words (UBA posts, November 2026). */
+export const chairmanMedia: MediaItem[] = [
+  { src: g("leader-mian-usman-one-voice.jpg"), alt: "Mian Muhammad Usman, Chairman: the business community is strongest when it stands together and speaks with one voice", caption: "“The business community is strongest when it stands together and speaks with one voice.”" },
+  { src: g("leader-mian-usman-fair-institutions.jpg"), alt: "Mian Muhammad Usman, Chairman: fair institutions are not a courtesy", caption: "“Fair institutions are not a courtesy. They are the foundation of confidence and growth.”" },
+  { src: g("leader-mian-usman-trade.jpg"), alt: "Mian Muhammad Usman, Chairman: trade will belong to those who modernise it", caption: "“Trade will belong to those who modernise it, with discipline, technology and a long view.”" },
+];
+
 export const storyMedia: MediaItem[] = [
   { src: g("story-2-making-of-leaders.jpg"), alt: "BMP election day: Mian Anjum Nisar becomes President of BMP", caption: "The making of leaders: the day Mian Anjum Nisar became President of BMP and Senator Haji Ghulam Ali its Secretary General, with the late Sheikh Aslam and a young Mian Muhammad Usman." },
   { src: g("story-3-where-it-began.jpg"), alt: "Faisalabad: the launch of BMP’s first FPCCI campaign", caption: "Where it began: the launch of BMP’s first FPCCI campaign, from Faisalabad." },
