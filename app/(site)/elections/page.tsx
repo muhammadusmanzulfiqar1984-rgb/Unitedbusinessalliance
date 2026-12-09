@@ -75,6 +75,9 @@ export default function ElectionsPage() {
             </figure>
           ))}
         </div>
+        <div className="mt-6">
+          <MediaGrid items={fpcciMedia} columns={4} />
+        </div>
       </section>
 
       <section className="mt-16">
@@ -168,10 +171,6 @@ export default function ElectionsPage() {
           </ol>
         </div>
 
-        <div className="mt-14">
-          <h3 className="mb-8 font-serif text-2xl text-[#123b2d]">The campaign</h3>
-          <MediaGrid items={fpcciMedia} columns={4} />
-        </div>
       </section>
 
       <div className="mt-14 max-w-3xl border-l-2 border-[#b99a55] bg-[#f2efe6] p-8 md:p-10">
