@@ -142,9 +142,14 @@ export default function ElectionsPage() {
 
         <div className="mt-14">
           <h3 className="mb-8 font-serif text-2xl text-[#123b2d]">The campaign</h3>
-          <video className="mx-auto mb-8 block w-full max-w-4xl border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/campaign/video-poster.jpg">
-            <source src="/videos/uba-campaign-16x9.mp4" type="video/mp4" />
-          </video>
+          <div className="mb-8 grid gap-6 md:grid-cols-2">
+            <video className="block w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/campaign/video-poster.jpg" aria-label="UBA campaign film">
+              <source src="/videos/uba-campaign-16x9.mp4" type="video/mp4" />
+            </video>
+            <video className="block w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/ayesha-women/video-poster.jpg" aria-label="Ayesha Farooqui: women in business campaign film">
+              <source src="/videos/ayesha-women-rights-16x9.mp4" type="video/mp4" />
+            </video>
+          </div>
           <MediaGrid items={fpcciMedia} columns={4} />
         </div>
       </section>
