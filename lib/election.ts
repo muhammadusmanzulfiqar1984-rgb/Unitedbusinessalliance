@@ -55,16 +55,6 @@ export function pkDayDiff(from: Date, to: Date) {
   return Math.round((d(to) - d(from)) / 86_400_000);
 }
 
-/** Campaign cards: wide (16:9) for the page, portrait (4:5) for sharing on social media. */
-export const CAMPAIGN_CARDS: { slug: string; title: string }[] = [
-  { slug: "joint-one-united-voice", title: "Two candidates. One united voice." },
-  { slug: "ayesha-women-in-leadership", title: "Ayesha Farooqui: women in business leadership" },
-  { slug: "dewan-voice-of-punjab", title: "Dewan Azmat Mehmood Chishti: a voice for Punjab" },
-  { slug: "dewan-urdu-vote-uba", title: "Dewan Azmat Mehmood Chishti (Urdu)" },
-  { slug: "uba-polling-day-17-december", title: "Polling day: 17 December" },
-  { slug: "uba-what-we-stand-for", title: "What UBA stands for" },
-];
-
 /** Lead items of the red news ticker: the voters' appeal for UBA's candidate for Vice President (Women). */
 export const AYESHA_APPEAL = [
   "The business community stands with Ayesha Farooqui for Vice President (Women), FPCCI",

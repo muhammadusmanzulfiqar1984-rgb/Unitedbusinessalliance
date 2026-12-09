@@ -9,6 +9,12 @@ export const launchMedia: MediaItem[] = [
 ];
 
 export const fpcciMedia: MediaItem[] = [
+  { src: "/images/elections/campaign/joint-one-united-voice-4x5.jpg", alt: "Two candidates. One united voice: Dewan Azmat Mehmood Chishti and Ayesha Farooqui", caption: "Two candidates. One united voice." },
+  { src: "/images/elections/campaign/ayesha-women-in-leadership-4x5.jpg", alt: "Women in business leadership: Ayesha Farooqui, UBA nominee, Vice President (Women)", caption: "Ayesha Farooqui: women in business leadership." },
+  { src: "/images/elections/campaign/dewan-voice-of-punjab-4x5.jpg", alt: "A voice for Punjab’s business community: Dewan Azmat Mehmood Chishti, UBA candidate, Vice President Punjab", caption: "Dewan Azmat Mehmood Chishti: a voice for Punjab’s business community." },
+  { src: "/images/elections/campaign/dewan-urdu-vote-uba-4x5.jpg", alt: "Dewan Azmat Mehmood Chishti, UBA candidate for Vice President Punjab (Urdu)", caption: "Dewan Azmat Mehmood Chishti, Vice President Punjab (Urdu)." },
+  { src: "/images/elections/campaign/uba-polling-day-17-december-4x5.jpg", alt: "Your vote. Your voice. Polling day 17 December 2026", caption: "Your vote. Your voice. Polling day: 17 December." },
+  { src: "/images/elections/campaign/uba-what-we-stand-for-4x5.jpg", alt: "What UBA stands for", caption: "What UBA stands for." },
   { src: g("fpcci-business-community-first.jpg"), alt: "Business community first. Fair, transparent elections.", caption: "Business community first: fair, transparent elections." },
   { src: g("fpcci-what-business-needs-next.jpg"), alt: "What business needs next: five priorities for the next FPCCI leadership", caption: "What business needs next: five priorities for the next FPCCI leadership." },
   { src: g("fpcci-every-vote-counts.jpg"), alt: "Every vote counts. Chambers and associations, take part.", caption: "Every vote counts. Chambers and associations, take part." },
