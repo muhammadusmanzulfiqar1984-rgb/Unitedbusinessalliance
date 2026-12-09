@@ -59,5 +59,5 @@ export function pkDayDiff(from: Date, to: Date) {
 export const AYESHA_APPEAL = [
   "The business community stands with Ayesha Farooqui for Vice President (Women), FPCCI",
   "Voters’ choice for a strong women’s voice in FPCCI: Ayesha Farooqui",
-  "On 17 December, vote Ayesha Farooqui for Vice President (Women)",
+  "Hear Ayesha Farooqui’s appeal: let the business community decide",
 ];
