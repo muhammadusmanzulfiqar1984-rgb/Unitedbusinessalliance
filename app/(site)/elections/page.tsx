@@ -40,7 +40,7 @@ export default function ElectionsPage() {
         <div className="flex flex-col justify-center p-8 md:p-12">
           <div className="eyebrow">From the Chairman</div>
           <blockquote className="mt-5 font-serif text-2xl leading-snug text-white md:text-3xl">
-            <span className="text-[#b99a55]">“</span>The business community deserves leadership that earns its vote. UBA enters these elections with two bold candidates, a clear agenda and one aim: an FPCCI that works for every member.<span className="text-[#b99a55]">”</span>
+            <span className="text-[#b99a55]">“</span>The business community deserves leadership that earns its vote. UBA enters these elections with a bold candidate, a clear agenda and one aim: an FPCCI that works for every member.<span className="text-[#b99a55]">”</span>
           </blockquote>
           <div className="mt-8 border-t border-white/15 pt-5">
             <div className="font-serif text-lg text-white">Mian Muhammad Usman</div>
@@ -85,10 +85,10 @@ export default function ElectionsPage() {
           <div className="p-8 md:p-10">
             <div className="inline-flex items-center gap-2 bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />Breaking</div>
             <h3 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">{UBA_HEADLINE.replace(" in the FPCCI elections 2027–28", "")}.</h3>
-            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/90">United Business Alliance has fielded two candidates for FPCCI office bearers in the 2027–2028 elections: one for Vice President (Women) and one for Vice President Punjab.</p>
+            <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/90">United Business Alliance has fielded Ayesha Farooqui as its candidate for Vice President (Women) in the FPCCI elections 2027–2028.</p>
           </div>
         </div>
-        <div id="candidates" className="mt-6 grid scroll-mt-32 gap-6 md:grid-cols-2">
+        <div id="candidates" className="mt-6 grid max-w-xl scroll-mt-32 gap-6">
           {UBA_CANDIDATES.map((c, i) => (
             <article key={c.name} className="flex flex-col border border-[#e5dfd2] bg-white">
               <div className="relative aspect-square bg-[#123b2d]">

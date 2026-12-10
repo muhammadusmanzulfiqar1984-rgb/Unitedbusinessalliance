@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AYESHA_APPEAL, ELECTION_TERM, MILESTONES, UBA_CANDIDATES, UBA_ELECTION_POINTS, UBA_HEADLINE, pkDayDiff } from "@/lib/election";
+import { AYESHA_APPEAL, ELECTION_TERM, MILESTONES, UBA_ELECTION_POINTS, UBA_HEADLINE, pkDayDiff } from "@/lib/election";
 
 const notices = ["A national platform for business dialogue", "Trade competitiveness and market access", "Responsible institutional engagement", "Membership now open"];
 
@@ -50,7 +50,6 @@ export function MotionRoller({ initialNow }: { initialNow: number }) {
   const items: { text: string; strong?: boolean }[] = [
     ...AYESHA_APPEAL.map((t) => ({ text: t, strong: true })),
     { text: UBA_HEADLINE, strong: true },
-    ...UBA_CANDIDATES.map((c) => ({ text: `UBA candidate for ${c.seat}: ${c.name}`, strong: true })),
     { text: headline, strong: true },
     ...following.map((m) => ({ text: `${m.short}: ${m.when}` })),
     ...UBA_ELECTION_POINTS.map((t) => ({ text: t })),

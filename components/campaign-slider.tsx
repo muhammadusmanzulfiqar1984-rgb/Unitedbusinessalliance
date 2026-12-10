@@ -16,7 +16,7 @@ export function CampaignSlider() {
       <div className="container flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="eyebrow">FPCCI elections</div>
-          <h2 className="mt-3 font-serif text-3xl md:text-4xl">Two candidates. One united voice.</h2>
+          <h2 className="mt-3 font-serif text-3xl md:text-4xl">Ayesha Farooqui: a stronger voice for women in business.</h2>
         </div>
         <Link href="/elections" className="text-xs font-bold uppercase tracking-[.1em] text-[#d9c184] hover:underline">View the campaign →</Link>
       </div>

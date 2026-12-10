@@ -33,12 +33,11 @@ export const MILESTONES: Milestone[] = [
 ];
 
 /** Lead line of the breaking-news bar. */
-export const UBA_HEADLINE = "UBA stands out: two bold candidates in the FPCCI elections 2027–28";
+export const UBA_HEADLINE = "UBA’s candidate: Ayesha Farooqui for Vice President (Women) in the FPCCI elections 2027–28";
 
 /** UBA's announced candidates for FPCCI office bearers. */
 export const UBA_CANDIDATES = [
   { name: "Ayesha Farooqui", seat: "Vice President (Women)", line: "The hardest seat. The strongest voice.", poster: "/images/elections/ayesha-farooqui-vp-women.jpg", href: "/leadership/ayesha-farooqui" },
-  { name: "Dewan Azmat Mehmood Chishti", seat: "Vice President Punjab", line: "The hardest ground. The strongest resolve.", poster: "/images/elections/dewan-azmat-mehmood-chishti-vp-punjab.jpg" },
 ] as { name: string; seat: string; line: string; poster: string; href?: string }[];
 
 /** UBA's active role, in its own published positions. */
