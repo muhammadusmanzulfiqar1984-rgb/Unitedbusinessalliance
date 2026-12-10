@@ -58,25 +58,21 @@ export default function ElectionsPage() {
           <div className="relative grid gap-10 p-8 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <div>
               <div className="inline-flex items-center gap-2 bg-[#c8102e] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.2em]"><span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden />FPCCI elections 2027–2028</div>
-              <h2 className="mt-6 font-serif text-[clamp(40px,6vw,72px)] leading-[1.02] tracking-[-.03em]">Two candidates.<br /><span className="bg-gradient-to-r from-[#f3dfa2] via-[#d9c184] to-[#b99a55] bg-clip-text text-transparent">One united voice.</span></h2>
-              <p className="mt-6 max-w-xl text-[16px] leading-8 text-white/80">United Business Alliance stands for a fair FPCCI and a stronger voice for women in business. Hear the appeal. Let the business community decide.</p>
+              <h2 className="mt-6 font-serif text-[clamp(40px,6vw,72px)] leading-[1.02] tracking-[-.03em]">Ayesha Farooqui.<br /><span className="bg-gradient-to-r from-[#f3dfa2] via-[#d9c184] to-[#b99a55] bg-clip-text text-transparent">A stronger voice for women in business.</span></h2>
+              <p className="mt-6 max-w-xl text-[16px] leading-8 text-white/80">UBA nominee for Vice President (Women), FPCCI. Every woman in business deserves a fair hearing. Hear the appeal. Let the business community decide.</p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#campaign-films" className="solid-button">Watch the films</a>
-                <a href="#candidates" className="inline-flex items-center border border-[#d9c184]/70 px-5 py-3 text-xs font-bold uppercase tracking-[.08em] text-[#d9c184] hover:bg-white/5">Meet the candidates</a>
+                <a href="#candidates" className="inline-flex items-center border border-[#d9c184]/70 px-5 py-3 text-xs font-bold uppercase tracking-[.08em] text-[#d9c184] hover:bg-white/5">Meet Ayesha Farooqui</a>
               </div>
             </div>
             <div className="flex flex-col items-center gap-8">
-              <div className="flex justify-center gap-6 md:gap-10">
-                {[["Ayesha Farooqui", "Vice President (Women)", "/images/elections/ayesha-portrait.jpg"], ["Dewan Azmat Mehmood Chishti", "Vice President Punjab", "/images/elections/dewan-portrait.jpg"]].map(([n, seat, img]) => (
-                  <a key={n} href="#candidates" className="group w-[130px] text-center md:w-[170px]">
-                    <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-[3px] border-[#d9c184] shadow-[0_0_0_6px_rgba(217,193,132,.15),0_20px_60px_rgba(0,0,0,.5)] transition duration-500 group-hover:scale-105">
-                      <Image src={img} alt={`${n}, UBA candidate for ${seat}`} fill sizes="170px" className="object-cover" />
-                    </div>
-                    <div className="mt-4 font-serif text-base leading-tight md:text-lg">{n}</div>
-                    <div className="mt-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#d9c184]">{seat}</div>
-                  </a>
-                ))}
-              </div>
+              <a href="#candidates" className="group w-[220px] text-center md:w-[280px]">
+                <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-[3px] border-[#d9c184] shadow-[0_0_0_8px_rgba(217,193,132,.15),0_25px_70px_rgba(0,0,0,.55)] transition duration-500 group-hover:scale-105">
+                  <Image src="/images/elections/ayesha-portrait.jpg" alt="Ayesha Farooqui, UBA nominee for Vice President (Women), FPCCI" fill sizes="280px" className="object-cover" />
+                </div>
+                <div className="mt-5 font-serif text-2xl">Ayesha Farooqui</div>
+                <div className="mt-1 text-[10px] font-bold uppercase tracking-[.16em] text-[#d9c184]">Vice President (Women)</div>
+              </a>
               <div className="border border-[#d9c184]/50 bg-black/30 px-8 py-4 text-center backdrop-blur">
                 <div className="text-[10px] font-bold uppercase tracking-[.25em] text-[#d9c184]">Polling day</div>
                 <div className="font-serif text-4xl text-white">17 December</div>
