@@ -61,7 +61,7 @@ export default function ElectionsPage() {
               <h2 className="mt-6 font-serif text-[clamp(40px,6vw,72px)] leading-[1.02] tracking-[-.03em]">Ayesha Farooqui.<br /><span className="bg-gradient-to-r from-[#f3dfa2] via-[#d9c184] to-[#b99a55] bg-clip-text text-transparent">A stronger voice for women in business.</span></h2>
               <p className="mt-6 max-w-xl text-[16px] leading-8 text-white/80">UBA nominee for Vice President (Women), FPCCI. Every woman in business deserves a fair hearing. Hear the appeal. Let the business community decide.</p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a href="#campaign-films" className="solid-button">Watch the films</a>
+                <a href="#campaign" className="solid-button">Watch the film</a>
                 <a href="#candidates" className="inline-flex items-center border border-[#d9c184]/70 px-5 py-3 text-xs font-bold uppercase tracking-[.08em] text-[#d9c184] hover:bg-white/5">Meet Ayesha Farooqui</a>
               </div>
             </div>
@@ -103,8 +103,11 @@ export default function ElectionsPage() {
             </article>
           ))}
         </div>
-        <div className="mt-14">
+        <div id="campaign" className="mt-14 scroll-mt-32">
           <h3 className="mb-8 font-serif text-2xl text-[#123b2d]">The campaign</h3>
+          <video className="mb-6 block w-full border-2 border-[#b99a55] bg-[#123b2d]" autoPlay muted loop playsInline controls preload="auto" poster="/images/elections/ayesha-women/campaign-poster.jpg" aria-label="Ayesha Farooqui: UBA nominee for Vice President (Women), campaign film">
+            <source src="/videos/ayesha-campaign.mp4" type="video/mp4" />
+          </video>
           <div id="campaign-films" className="mb-8 grid scroll-mt-32 gap-6 md:grid-cols-2">
             <video className="block w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/campaign/video-poster.jpg" aria-label="UBA campaign film">
               <source src="/videos/uba-campaign-16x9.mp4" type="video/mp4" />
