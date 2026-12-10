@@ -49,35 +49,42 @@ export default function ElectionsPage() {
         </div>
       </section>
 
-      <section className="mt-16">
-        <div className="eyebrow">Our principles</div>
-        <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">What UBA stands for in every election.</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map(([title, text]) => (
-            <article key={title} className="border border-[#e5dfd2] bg-white p-7">
-              <h3 className="font-serif text-2xl text-[#123b2d]">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-[#66736c]">{text}</p>
-            </article>
-          ))}
+      <section id="fpcci" className="mt-14 scroll-mt-32">
+        <div className="relative overflow-hidden bg-[#06180f] text-white">
+          <video className="absolute inset-0 h-full w-full object-cover opacity-35" autoPlay muted loop playsInline preload="metadata" poster="/images/elections/ayesha-women/video-poster.jpg" aria-hidden>
+            <source src="/videos/campaign-loop.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(217,193,132,.28),transparent_55%),linear-gradient(90deg,#06180f_10%,rgba(6,24,15,.55)_60%,rgba(6,24,15,.85))]" />
+          <div className="relative grid gap-10 p-8 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-[#c8102e] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.2em]"><span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden />FPCCI elections 2027–2028</div>
+              <h2 className="mt-6 font-serif text-[clamp(40px,6vw,72px)] leading-[1.02] tracking-[-.03em]">Two candidates.<br /><span className="bg-gradient-to-r from-[#f3dfa2] via-[#d9c184] to-[#b99a55] bg-clip-text text-transparent">One united voice.</span></h2>
+              <p className="mt-6 max-w-xl text-[16px] leading-8 text-white/80">United Business Alliance stands for a fair FPCCI and a stronger voice for women in business. Hear the appeal. Let the business community decide.</p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a href="#campaign-films" className="solid-button">Watch the films</a>
+                <a href="#candidates" className="inline-flex items-center border border-[#d9c184]/70 px-5 py-3 text-xs font-bold uppercase tracking-[.08em] text-[#d9c184] hover:bg-white/5">Meet the candidates</a>
+              </div>
+            </div>
+            <div className="flex flex-col items-center gap-8">
+              <div className="flex justify-center gap-6 md:gap-10">
+                {[["Ayesha Farooqui", "Vice President (Women)", "/images/elections/ayesha-portrait.jpg"], ["Dewan Azmat Mehmood Chishti", "Vice President Punjab", "/images/elections/dewan-portrait.jpg"]].map(([n, seat, img]) => (
+                  <a key={n} href="#candidates" className="group w-[130px] text-center md:w-[170px]">
+                    <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border-[3px] border-[#d9c184] shadow-[0_0_0_6px_rgba(217,193,132,.15),0_20px_60px_rgba(0,0,0,.5)] transition duration-500 group-hover:scale-105">
+                      <Image src={img} alt={`${n}, UBA candidate for ${seat}`} fill sizes="170px" className="object-cover" />
+                    </div>
+                    <div className="mt-4 font-serif text-base leading-tight md:text-lg">{n}</div>
+                    <div className="mt-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#d9c184]">{seat}</div>
+                  </a>
+                ))}
+              </div>
+              <div className="border border-[#d9c184]/50 bg-black/30 px-8 py-4 text-center backdrop-blur">
+                <div className="text-[10px] font-bold uppercase tracking-[.25em] text-[#d9c184]">Polling day</div>
+                <div className="font-serif text-4xl text-white">17 December</div>
+              </div>
+            </div>
+          </div>
+          <div className="relative h-1 bg-gradient-to-r from-[#c8102e] via-[#d9c184] to-[#123b2d]" />
         </div>
-      </section>
-
-      <section className="mt-16 border border-[#e5dfd2] bg-[#f8f6f0] p-8 md:p-10">
-        <div className="eyebrow">Where this applies</div>
-        <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">The business community’s institutions.</h2>
-        <ul className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
-          {bodies.map(([t, d]) => (
-            <li key={t} className="border-t border-[#e5dfd2] pt-4">
-              <div className="font-serif text-lg text-[#123b2d]">{t}</div>
-              <div className="mt-1 text-sm text-[#66736c]">{d}</div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-20 border-t-2 border-[#b99a55] pt-12">
-        <div className="eyebrow">Current election</div>
-        <h2 className="mt-3 font-serif text-4xl leading-tight text-[#123b2d]">FPCCI elections 2027–2028</h2>
         <div className="mt-8 overflow-hidden border border-[#8f0d16] bg-[#c8102e] text-white">
           <div className="p-8 md:p-10">
             <div className="inline-flex items-center gap-2 bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />Breaking</div>
@@ -100,6 +107,19 @@ export default function ElectionsPage() {
             </article>
           ))}
         </div>
+        <div className="mt-14">
+          <h3 className="mb-8 font-serif text-2xl text-[#123b2d]">The campaign</h3>
+          <div id="campaign-films" className="mb-8 grid scroll-mt-32 gap-6 md:grid-cols-2">
+            <video className="block w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/campaign/video-poster.jpg" aria-label="UBA campaign film">
+              <source src="/videos/uba-campaign-16x9.mp4" type="video/mp4" />
+            </video>
+            <video className="block w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/ayesha-women/video-poster.jpg" aria-label="Ayesha Farooqui: women in business campaign film">
+              <source src="/videos/ayesha-women-rights-16x9.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <MediaGrid items={fpcciMedia} columns={4} />
+        </div>
+
         <p className="mt-6 max-w-3xl text-sm leading-7 text-[#66736c]">UBA’s position for the Federation of Pakistan Chambers of Commerce & Industry elections: a fair, transparent process every member can trust. Read the full <Link href="/news/fpcci-elections-2026" className="text-[#8d733d] underline underline-offset-4">statement</Link>.</p>
 
         <div id="schedule" className="mt-12 scroll-mt-32">
@@ -140,19 +160,34 @@ export default function ElectionsPage() {
           </ol>
         </div>
 
-        <div className="mt-14">
-          <h3 className="mb-8 font-serif text-2xl text-[#123b2d]">The campaign</h3>
-          <div className="mb-8 grid gap-6 md:grid-cols-2">
-            <video className="block w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/campaign/video-poster.jpg" aria-label="UBA campaign film">
-              <source src="/videos/uba-campaign-16x9.mp4" type="video/mp4" />
-            </video>
-            <video className="block w-full border border-[#e5dfd2] bg-[#123b2d]" controls playsInline preload="none" poster="/images/elections/ayesha-women/video-poster.jpg" aria-label="Ayesha Farooqui: women in business campaign film">
-              <source src="/videos/ayesha-women-rights-16x9.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <MediaGrid items={fpcciMedia} columns={4} />
+      </section>
+
+      <section className="mt-16">
+        <div className="eyebrow">Our principles</div>
+        <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">What UBA stands for in every election.</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map(([title, text]) => (
+            <article key={title} className="border border-[#e5dfd2] bg-white p-7">
+              <h3 className="font-serif text-2xl text-[#123b2d]">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-[#66736c]">{text}</p>
+            </article>
+          ))}
         </div>
       </section>
+
+      <section className="mt-16 border border-[#e5dfd2] bg-[#f8f6f0] p-8 md:p-10">
+        <div className="eyebrow">Where this applies</div>
+        <h2 className="mt-3 font-serif text-3xl text-[#123b2d]">The business community’s institutions.</h2>
+        <ul className="mt-8 grid gap-x-10 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+          {bodies.map(([t, d]) => (
+            <li key={t} className="border-t border-[#e5dfd2] pt-4">
+              <div className="font-serif text-lg text-[#123b2d]">{t}</div>
+              <div className="mt-1 text-sm text-[#66736c]">{d}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
 
       <div className="mt-14 max-w-3xl border-l-2 border-[#b99a55] bg-[#f2efe6] p-8 md:p-10">
         <h2 className="font-serif text-2xl text-[#123b2d]">Accuracy before advocacy.</h2>
