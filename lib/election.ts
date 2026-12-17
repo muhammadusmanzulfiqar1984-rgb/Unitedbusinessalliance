@@ -33,7 +33,7 @@ export const MILESTONES: Milestone[] = [
 ];
 
 /** Lead line of the breaking-news bar. */
-export const UBA_HEADLINE = "UBA’s candidate: Ayesha Farooqui for Vice President (Women) in the FPCCI elections 2027–28";
+export const UBA_HEADLINE = "Ayesha Farooqui, UBA’s candidate, elected Vice President (Women) in the FPCCI elections 2027–28";
 
 /** UBA's announced candidates for FPCCI office bearers. */
 export const UBA_CANDIDATES = [

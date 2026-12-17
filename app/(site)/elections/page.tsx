@@ -49,6 +49,17 @@ export default function ElectionsPage() {
         </div>
       </section>
 
+      <section id="result" className="mt-14 grid scroll-mt-32 items-center gap-10 border border-[#e5dfd2] bg-white p-6 md:grid-cols-[2fr_3fr] md:p-10">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border-2 border-[#b99a55]">
+          <Image src="/images/elections/ayesha-farooqui-elected-vp-women.jpg" alt="Congratulations Ayesha Farooqui, Vice President (Women), FPCCI" fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover" priority />
+        </div>
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c8102e]">FPCCI elections 2027–2028 · Result</div>
+          <h2 className="mt-4 font-serif text-4xl leading-tight text-[#123b2d] md:text-5xl">Ayesha Farooqui elected Vice President (Women), FPCCI.</h2>
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-[#52645a]">In United Business Alliance’s first election, its candidate Ayesha Farooqui won the seat of Vice President (Women) by 14 votes. UBA thanks every voter and the women’s chambers across Pakistan, and congratulates all winners.</p>
+        </div>
+      </section>
+
       <section id="fpcci" className="mt-14 scroll-mt-32">
         <div className="relative overflow-hidden bg-[#06180f] text-white">
           <video className="absolute inset-0 h-full w-full object-cover opacity-35" autoPlay muted loop playsInline preload="metadata" poster="/images/elections/ayesha-women/video-poster.jpg" aria-hidden>
