@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AYESHA_APPEAL, ELECTION_TERM, MILESTONES, UBA_ELECTION_POINTS, UBA_HEADLINE, pkDayDiff } from "@/lib/election";
+import { AYESHA_APPEAL, AYESHA_RESULT, ELECTION_TERM, MILESTONES, RESULT_UNTIL, UBA_ELECTION_POINTS, UBA_HEADLINE, pkDayDiff } from "@/lib/election";
 
 const notices = ["A national platform for business dialogue", "Trade competitiveness and market access", "Responsible institutional engagement", "Membership now open"];
 
@@ -24,6 +24,30 @@ export function MotionRoller({ initialNow }: { initialNow: number }) {
     const t = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(t);
   }, []);
+
+  const pollingEnd = new Date(MILESTONES.find((m) => m.short.startsWith("Polling"))!.due).getTime();
+  if (now > pollingEnd && now < new Date(RESULT_UNTIL).getTime()) {
+    const result = AYESHA_RESULT.map((t) => ({ text: t, strong: true }));
+    return (
+      <Link href="/elections#result" className="roller relative flex items-stretch overflow-hidden border-b border-[#8f0d16] bg-[#c8102e] text-white" aria-label={`Breaking: ${AYESHA_RESULT[0]}. View the result.`}>
+        <span className="relative z-10 flex shrink-0 items-center gap-2 bg-white px-3 py-2.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#c8102e] shadow-[6px_0_12px_rgba(0,0,0,.18)] sm:px-4">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-[#c8102e]" aria-hidden />
+          Breaking<span className="hidden sm:inline">· FPCCI Elections {ELECTION_TERM}</span>
+        </span>
+        <span className="min-w-0 flex-1 overflow-hidden">
+          <span className="roller-track slow flex w-max items-center gap-8 py-2.5 pl-6" aria-hidden>
+            {[...result, ...result].map((it, i) => (
+              <span key={i} className="flex items-center gap-8 whitespace-nowrap text-[11px] tracking-[.06em]">
+                <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
+                <span className="font-extrabold uppercase">{it.text}</span>
+              </span>
+            ))}
+          </span>
+        </span>
+        <style>{CSS}</style>
+      </Link>
+    );
+  }
 
   const upcoming = MILESTONES.filter((m) => new Date(m.due).getTime() > now);
 

@@ -61,3 +61,15 @@ export const AYESHA_APPEAL = [
   "Hear Ayesha Farooqui’s appeal: let the business community decide",
   "UBA Chairman Mian Muhammad Usman: “The business community is strongest when it stands together and speaks with one voice.”",
 ];
+
+/** The breaking-news ticker shows the result until this time (PKT), then returns to UBA's standing notices. */
+export const RESULT_UNTIL = "2027-01-15T23:59:59+05:00";
+
+/** Breaking-news ticker: the result of the FPCCI elections for Vice President (Women). */
+export const AYESHA_RESULT = [
+  "Ayesha Farooqui elected Vice President (Women), FPCCI: UBA candidate wins by 14 votes",
+  "Biggest upset of the FPCCI elections: UBA takes the Vice President (Women) seat in its first election",
+  "A landmark day: a woman stood alone, and the ballot elected her",
+  "Ayesha Farooqui credits UBA Chairman Mian Muhammad Usman and President Asim Raza for the victory",
+  "UBA thanks every voter and the women’s chambers across Pakistan. Congratulations to all winners",
+];
